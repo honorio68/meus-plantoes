@@ -318,7 +318,7 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
   #print .pfoot{margin-top:14px;font-size:8pt;color:#666}
   /* cada via da receita ocupa uma folha A4 inteira */
   @page receita{size:A4;margin:12mm 20mm}
-  #print .rx{page:receita;font-size:13pt;border:0;border-radius:0;padding:0;aspect-ratio:auto;min-height:270mm;break-after:page}
+  #print .rx{page:receita;font-size:13pt;border:0;border-radius:0;padding:0;aspect-ratio:auto;min-height:255mm;break-after:page} /* 255 mm (e não 270): sobra espaço para a margem maior da impressora de papel, senão aparece uma folha a mais só com o cabeçalho do navegador */
   #print .rx:last-child{break-after:auto}
   /* orçamento: folha A4 em pé; se tiver muitos itens, a tabela continua na folha seguinte */
   @page orcamento{size:A4;margin:14mm 16mm}
