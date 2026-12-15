@@ -696,10 +696,12 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
         <div class="panel" style="display:grid;gap:14px">
           <div class="sechead"><h2>Pedido de tomografia</h2><button class="btn small ghost" type="button" id="peLimpar">Limpar</button></div>
           <label class="field">Nome do paciente<input type="text" id="pePaciente" autocomplete="off"></label>
-          <label class="field">Dente ou região<input type="text" id="peRegiao" placeholder="Ex.: 38, ou posterior da mandíbula" autocomplete="off"></label>
+          <label class="field">Dente ou região<input type="text" id="peRegiao" list="peRegioes" placeholder="Ex.: 38, mandíbula ou maxila" autocomplete="off"></label>
+          <datalist id="peRegioes"><option value="Mandíbula"><option value="Maxila"><option value="Maxila e mandíbula"></datalist>
           <div class="field">Convênio<div class="seg" id="peConvenio">
             <button type="button" data-cv="IPASGO" aria-pressed="true">IPASGO</button>
-            <button type="button" data-cv="UNIMED" aria-pressed="false">Unimed</button></div></div>
+            <button type="button" data-cv="UNIMED" aria-pressed="false">Unimed</button>
+            <button type="button" data-cv="PARTICULAR" aria-pressed="false">Particular</button></div></div>
           <label class="field">Data<input type="date" id="peData"></label>
           <label class="field">Justificativa<textarea id="peJust" rows="4"></textarea>
             <span class="hint">Já vem com o seu texto. Se este paciente for diferente, mude aqui: vale só para este pedido.</span></label>
@@ -3429,6 +3431,8 @@ function regiaoTomo(v){
   if(/^regi(ão|ao|ões|oes)\b/i.test(t)||/^regi/i.test(t))return t;
   const semDente=t.replace(/^dentes?\s+/i,"");
   if(/^\d/.test(semDente))return (semDente.match(/\d+/g).length>1?"região dos dentes ":"região do dente ")+semDente;
+  // "mandíbula" vira "região de mandíbula"; "posterior da mandíbula" vira "região posterior da mandíbula"
+  if(/^(mand[ií]bula|maxila)/i.test(t))return "região de "+t.toLowerCase();
   return "região "+t;
 }
 function folhaPedido(){
