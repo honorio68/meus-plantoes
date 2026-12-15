@@ -256,6 +256,50 @@ tr.click:hover td{background:var(--surface-2)}
 .dx-p{margin:0 0 .12em;text-align:justify}
 .dx-esp{height:.45em}
 .dx-rod{border-top:2.5px solid #222;margin-top:.8em;padding-top:.45em;text-align:center;color:var(--vm);font-family:Arial,Helvetica,sans-serif;font-size:1.05em;line-height:1.3;white-space:pre-wrap}
+/* ficha do paciente (prontuário): folha A4 com a logo, no mesmo azul-marinho e dourado do orçamento */
+#fiPrevia{container-type:inline-size;display:grid;gap:12px}
+.fi-aba{margin-bottom:16px}
+.fi-sau{display:grid;gap:8px}
+.fi-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px}
+.fi-q.sim{border-color:var(--danger);background:var(--danger-soft)}
+.fi-q .seg{flex-wrap:nowrap}
+.fi-q .seg button{padding:4px 12px;font-size:.85rem}
+.fi-q input{grid-column:1/-1}
+.fi-pr{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px}
+#docFichas select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+.fx{--nv:#0b1f3a;--dr:#a8842f;background:#fff;color:#1a2230;font-family:Arial,Helvetica,sans-serif;font-size:1.58cqw;line-height:1.3;aspect-ratio:210/297;padding:5.7% 7.62%;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.fx *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fx-top{display:flex;align-items:center;gap:1.2em;padding-bottom:.6em;border-bottom:2px solid var(--dr);margin-bottom:.8em}
+.fx .ox-logo{width:7.6em;height:7.6em}
+.fx-tit{flex:1;text-align:right}
+.fx-tit div{font-family:"Times New Roman",serif;font-size:1.9em;font-weight:700;letter-spacing:.04em;color:var(--nv);line-height:1.15}
+.fx-tit p{margin:.15em 0 0;color:#47536a}
+.fx-h{background:var(--nv);color:#fff;font-weight:700;font-size:.92em;letter-spacing:.05em;text-transform:uppercase;padding:.25em .6em;margin:.8em 0 .35em}
+.fx-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.45em 1em}
+.fx-c{display:flex;align-items:flex-end;gap:.4em;min-height:1.75em}
+.fx-c b{flex:none;color:var(--nv);font-size:.9em}
+.fx-c span{flex:1;min-width:0;border-bottom:1px solid #8a93a3;min-height:1.35em;overflow-wrap:anywhere}
+.fx-al{border:1.5px solid #b3261e;color:#b3261e;border-radius:.4em;padding:.35em .6em;margin-top:.7em;font-weight:700;min-height:2.1em;overflow-wrap:anywhere}
+.fx u{display:inline-block;width:.95em;height:.95em;border:1px solid #1a2230;vertical-align:-.12em;text-decoration:none}
+.fx u.x{background:linear-gradient(45deg,transparent 43%,#1a2230 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#1a2230 43% 57%,transparent 57%)}
+.fx-q{display:grid;grid-template-columns:minmax(0,1.5fr) 8.6em minmax(0,1fr);gap:0 .8em;align-items:end;border-bottom:1px solid #d9dee6;padding:.2em 0;min-height:1.85em}
+.fx-q i{font-style:normal;white-space:nowrap}
+.fx-q span{overflow-wrap:anywhere;font-weight:700}
+.fx-q em{font-style:normal;font-weight:400;color:#7a8496;font-size:.85em}
+.fx-dec{text-align:justify;margin:.4em 0 0;white-space:pre-wrap}
+.fx-as{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5em;text-align:center;margin-top:3.4em;font-size:.95em}
+.fx-as div{border-top:1px solid #333;padding-top:.2em}
+.fx-od{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:.25em;text-align:center;font-size:.85em}
+.fx-od span{border:1px solid #8a93a3;border-radius:.25em;height:2.9em;color:#47536a}
+.fx-od span:nth-child(16n+8){border-right:2.5px solid var(--nv)}
+.fx table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:1em;margin:0}
+.fx th,.fx td{border:1px solid #8a93a3;padding:.35em .45em;text-align:left;vertical-align:top;white-space:normal;color:inherit;overflow-wrap:anywhere}
+.fx th{background:var(--nv);color:#fff;font-size:.85em;text-transform:none;letter-spacing:0;vertical-align:middle;overflow-wrap:normal}
+.fx td{height:5em}
+.fx td small{display:block;color:#47536a;font-size:.9em;white-space:pre-wrap}
+.fx tr{break-inside:avoid}
+.fx td.fx-pg{font-size:.85em;line-height:1.45}
+.fx-nt{margin:.5em 0 0;color:#47536a;font-size:.9em}
 /* nuvem: tela de entrada (login) e aviso de sincronização no topo */
 input[type=email],input[type=password]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
 .login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
@@ -336,6 +380,10 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
   @page documento{size:A4;margin:12mm 14mm}
   #print .dx{page:documento;font-size:11.5pt;line-height:1.22;border:0;border-radius:0;padding:0;aspect-ratio:auto;min-height:240mm} /* letra e altura que cabem tanto na folha A4 quanto na Carta (o tamanho americano, padrão em muitos celulares e impressoras) */
   #print .dx-corpo{border-radius:0 0 1.4em 0}
+  /* ficha do paciente: frente (dados e saúde) e procedimentos, cada uma na sua folha */
+  @page ficha{size:A4;margin:12mm 16mm}
+  #print .fx{page:ficha;font-size:9.5pt;border:0;border-radius:0;padding:0;aspect-ratio:auto;overflow:visible}
+  #print .fx+.fx{break-before:page}
 }
 </style>
 </head>
@@ -460,7 +508,80 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
 
   <!-- DOCUMENTOS (orientações para entregar ao paciente) -->
   <section id="v-doc" hidden>
-    <div class="rec-grid">
+    <div class="seg fi-aba" id="docAba">
+      <button type="button" data-ab="folhas" aria-pressed="true">Folhas prontas</button>
+      <button type="button" data-ab="fichas" aria-pressed="false">Fichas de pacientes</button>
+    </div>
+    <!-- FICHA DO PACIENTE (prontuário do consultório) -->
+    <div class="rec-grid" id="docFichas" hidden>
+      <div class="ag-lado">
+        <div class="panel" style="display:grid;gap:10px">
+          <h2>Preencher à mão</h2>
+          <span class="hint">Imprime a ficha vazia, com a sua logo: uma folha com os dados e a saúde do paciente e outra para os procedimentos e as assinaturas.</span>
+          <div class="formactions">
+            <button class="btn" type="button" id="fiBranco">Imprimir ficha em branco</button>
+            <button class="btn ghost" type="button" id="fiBrancoProc">Só a folha de procedimentos</button>
+          </div>
+        </div>
+        <div class="panel" style="display:grid;gap:14px">
+          <div class="sechead"><h2 id="fiTitulo">Nova ficha</h2><button class="btn small ghost" type="button" id="fiNova">Limpar e começar outra</button></div>
+          <div id="fiConfirma"></div>
+          <label class="field">Nome do paciente<input type="text" data-f="paciente" id="fiPaciente" list="kPacientes" placeholder="Ex.: Maria da Silva" autocomplete="off"></label>
+          <div class="orc-lin">
+            <label class="field">Data da ficha<input type="date" data-f="data" id="fiData"></label>
+            <label class="field">Nascimento<input type="date" data-f="nascimento"></label>
+            <label class="field">CPF<input type="text" data-f="cpf" inputmode="numeric" autocomplete="off"></label>
+            <label class="field">Telefone<input type="text" data-f="telefone" inputmode="tel" autocomplete="off"></label>
+          </div>
+          <label class="field">Endereço<input type="text" data-f="endereco" autocomplete="off"></label>
+          <label class="field">Contato de emergência (nome e telefone)<input type="text" data-f="emergencia" autocomplete="off"></label>
+          <div class="orc-lin">
+            <label class="field">Responsável legal<input type="text" data-f="responsavel" placeholder="Se for menor de 18" autocomplete="off"></label>
+            <label class="field">CPF do responsável<input type="text" data-f="respCpf" inputmode="numeric" autocomplete="off"></label>
+          </div>
+          <label class="field">Motivo da consulta<textarea data-f="queixa" rows="2"></textarea></label>
+          <div class="fi-sau">
+            <div class="sechead"><h2>Saúde do paciente</h2><button class="btn small ghost" type="button" id="fiNaos">Marcar "Não" nas que faltam</button></div>
+            <span class="hint">Pergunta sem resposta sai em branco na folha, para marcar à mão.</span>
+            <div class="fi-sau" id="fiSaude"></div>
+            <label class="field">Pressão arterial<input type="text" data-f="pressao" placeholder="Ex.: 12 x 8" autocomplete="off"></label>
+          </div>
+          <div class="fi-sau">
+            <h2>Procedimentos realizados</h2>
+            <div class="fi-sau" id="fiProcs"></div>
+            <datalist id="fiTabela"></datalist>
+            <button class="btn" type="button" id="fiAddProc">+ Adicionar procedimento</button>
+            <span class="hint">O valor vem da sua tabela do consultório e pode ser mudado. A ficha não lança nada na aba Consultório.</span>
+          </div>
+          <div class="totals">
+            <div class="tl"><span>Total dos procedimentos</span><span class="num" id="fiTotal">R$ 0,00</span></div>
+            <div class="tl"><span>Marcado como pago</span><span class="num" id="fiPago">R$ 0,00</span></div>
+          </div>
+          <div class="formactions">
+            <button class="btn primary" type="button" id="fiImprimir">Salvar e imprimir</button>
+            <button class="btn" type="button" id="fiSalvar">Só salvar</button>
+            <button class="btn ghost" type="button" id="fiSoProc">Salvar e imprimir só os procedimentos</button>
+          </div>
+        </div>
+        <div class="panel" style="display:grid;gap:12px">
+          <h2>Declaração que o paciente assina</h2>
+          <textarea id="fiDecl" rows="10" aria-label="Texto da declaração"></textarea>
+          <span class="hint">Vale para todas as fichas impressas daqui em diante. Salva sozinho quando você sai do campo. Seu nome, CRO, telefone e endereço vêm da aba Orçamentos.</span>
+        </div>
+      </div>
+      <div class="ag-lado">
+        <div class="section">
+          <h2>Fichas salvas</h2>
+          <input type="search" id="fiBusca" placeholder="Buscar pelo nome do paciente" aria-label="Buscar ficha pelo nome do paciente">
+          <div class="list" id="fiLista"></div>
+        </div>
+        <div style="display:grid;gap:8px">
+          <h2>Prévia das folhas</h2>
+          <div id="fiPrevia"></div>
+        </div>
+      </div>
+    </div>
+    <div class="rec-grid" id="docFolhas">
       <div class="ag-lado">
         <div class="panel" style="display:grid;gap:14px">
           <h2>Seus documentos</h2>
@@ -911,6 +1032,8 @@ const S={
   // receita aberta na tela: modelo escolhido e medicações [{med, qtd, pos}]. Nada disso vai para o banco ao imprimir
   rec:{sel:null,itens:[{med:"",qtd:"",pos:""}],confirmDel:false},
   doc:{sel:null,confirmDel:false,aberto:false},
+  // ficha do paciente aberta na tela (f), lista das salvas, e se há mudança ainda não salva (sujo)
+  fi:{aba:"folhas",f:null,lista:[],sujo:false,base:null,confirmDel:null,seguir:null,salvando:false},
   // orçamento aberto na tela: id em edição e procedimentos { id: {nome, qtd, valor, regiao} } na ordem em que foram marcados
   o:{editId:null,numero:null,criadoEm:null,itens:{},descTipo:"pct",confirmDel:null},
   // pago = o que entrou na maquininha pela consulta (texto digitado); pagProc/pagoProc = o mesmo para os procedimentos
@@ -998,23 +1121,32 @@ const procsDeCon=c=>c.procedimentos?.length?c.procedimentos:[{id:"legado",nome:c
    - "atendimentos": um paciente atendido no plantão, com um índice pela data
    - "plantoes": cada plantão, uma ficha por dia, com nome e horário (início e fim)
    - "consultorio": um atendimento no consultório, com um índice pela data
-   - "pagamentos": os meses em que o PS já pagou */
+   - "pagamentos": os meses em que o PS já pagou
+   - "fichas": a ficha (prontuário) de cada paciente do consultório */
 const MODO_TESTE=true; // SÓ NO APP DE TESTE: banco separado, dados de mentira e sem salvamento automático
-const DB_NOME="meus-plantoes-TESTE-nuvem",DB_VERSAO=2;
-const LOJAS=["config","atendimentos","plantoes","consultorio","pagamentos"];
+const DB_NOME="meus-plantoes-TESTE-nuvem",DB_VERSAO=3;
+const LOJAS=["config","atendimentos","plantoes","consultorio","pagamentos","fichas"];
 function abrirBanco(){
   return new Promise((ok,erro)=>{
     const r=indexedDB.open(DB_NOME,DB_VERSAO);
     // roda só quando o banco é criado ou quando o app ganha gavetas novas (sem apagar as antigas)
-    r.onupgradeneeded=()=>{
+    r.onupgradeneeded=e=>{
       const db=r.result,tem=n=>db.objectStoreNames.contains(n);
       if(!tem("config"))db.createObjectStore("config");
       if(!tem("atendimentos"))db.createObjectStore("atendimentos",{keyPath:"id"}).createIndex("data","data");
       if(!tem("plantoes"))db.createObjectStore("plantoes",{keyPath:"data"});
       if(!tem("consultorio"))db.createObjectStore("consultorio",{keyPath:"id"}).createIndex("data","data");
       if(!tem("pagamentos"))db.createObjectStore("pagamentos",{keyPath:"mes"});
+      if(!tem("fichas")){
+        db.createObjectStore("fichas",{keyPath:"id"});
+        // a versão antiga do app pulava as fichas que vinham da nuvem: na próxima vez, busca tudo desde o começo
+        if(e.oldVersion){const c=r.transaction.objectStore("config"),g=c.get("nuvem");
+          g.onsuccess=()=>{if(g.result){delete g.result.ultimoPull;c.put(g.result,"nuvem")}}}
+      }
     };
-    r.onsuccess=()=>ok(r.result);
+    // o app aberto em outra aba (na versão antiga) segura o banco até ser fechado
+    r.onblocked=()=>setStatus("O app foi atualizado. <b>Feche as outras abas ou janelas do Meus Plantões</b> para ele continuar.",true);
+    r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();ok(r.result)};
     r.onerror=()=>erro(r.error);
   });
 }
@@ -1056,9 +1188,9 @@ async function substituirTudo(d){
   const antes=await chavesLocais();
   return escrever(LOJAS,t=>{
     t.objectStore("config").put(d.config,"main");
-    LOJAS.slice(1).forEach(n=>{const st=t.objectStore(n);st.clear();d[n].forEach(x=>st.put(x))});
+    LOJAS.slice(1).filter(n=>d[n]).forEach(n=>{const st=t.objectStore(n);st.clear();d[n].forEach(x=>st.put(x))}); // backup antigo, sem fichas: as fichas daqui ficam
     antes.forEach(([n,k])=>marcarNuvem(t,n,k));marcarNuvem(t,"config","main");
-    LOJAS.slice(1).forEach(n=>{const kp=t.objectStore(n).keyPath;d[n].forEach(x=>marcarNuvem(t,n,x[kp]))});
+    LOJAS.slice(1).filter(n=>d[n]).forEach(n=>{const kp=t.objectStore(n).keyPath;d[n].forEach(x=>marcarNuvem(t,n,x[kp]))});
   });
 }
 
@@ -1687,6 +1819,7 @@ function caberNaFolha(){
 function imprimir(html,nomeArquivo){
   $("#print").innerHTML=html;
   if($("#print .dx"))caberNaFolha(); // folha de documento: diminui a letra se o texto não couber em 1 folha
+  if($("#print .fx"))ajustarFicha(); // ficha do paciente: ajusta a letra e completa com linhas em branco
   const tituloAntes=document.title;
   document.title=nomeArquivo; // o navegador usa o título da página como nome do arquivo PDF
   const fim=()=>{document.title=tituloAntes;window.removeEventListener("afterprint",fim)};
@@ -1861,7 +1994,7 @@ async function conferirNuvem(dados){
     const nuvem=new Map(linhas.map(l=>[filaChave(l.loja,l.chave),l.dados]));
     // 1) ficha por ficha
     let iguais=0,total=0;const dif=[];
-    for(const lj of Object.keys(CHAVE_LOJA))for(const x of dados[lj]){
+    for(const lj of Object.keys(CHAVE_LOJA))for(const x of dados[lj]||[]){
       total++;const k=filaChave(lj,x[CHAVE_LOJA[lj]]);
       if(nuvem.has(k)&&estavel(nuvem.get(k))===estavel(x))iguais++;else dif.push(k);
       nuvem.delete(k);
@@ -1869,7 +2002,7 @@ async function conferirNuvem(dados){
     // a configuração pode ganhar campos novos do app (ex.: Documentos): confere só os campos que vieram no arquivo
     const cfgN=nuvem.get("config|main")||{};nuvem.delete("config|main");
     const cfgDif=Object.keys(dados.config).filter(k=>estavel(dados.config[k])!==estavel(cfgN[k]));
-    const sobra=[...nuvem.keys()]; // fichas na nuvem que não estão no arquivo
+    const sobra=[...nuvem.keys()].filter(k=>dados.fichas||!k.startsWith("fichas|")); // fichas na nuvem que não estão no arquivo
     // 2) totais de cada mês: o que o arquivo diz × o que a nuvem tem
     const somar=(atts,cons)=>{const m={};
       const mes=s=>m[s.slice(0,7)]||(m[s.slice(0,7)]={n:0,total:0,meu:0,nc:0,con:0});
@@ -1892,7 +2025,7 @@ async function conferirNuvem(dados){
 async function dadosDoApp(){
   const d=await lerTudo();
   return {app:"meus-plantoes",versao:2,exportadoEm:new Date().toISOString(),config:d.config||S.cfg,
-    atendimentos:d.atendimentos,plantoes:d.plantoes,consultorio:d.consultorio,pagamentos:d.pagamentos};
+    atendimentos:d.atendimentos,plantoes:d.plantoes,consultorio:d.consultorio,pagamentos:d.pagamentos,fichas:d.fichas};
 }
 // confere se um arquivo tem o formato de backup deste app antes de mexer em qualquer coisa
 function validarBackup(dados){
@@ -1905,7 +2038,8 @@ function validarBackup(dados){
     &&dados.atendimentos.every(a=>a&&typeof a.id==="string"&&dataOk(a.data))
     &&dados.consultorio.every(c=>c&&typeof c.id==="string"&&dataOk(c.data))
     &&dados.plantoes.every(p=>p&&dataOk(p.data)&&typeof p.nome==="string")
-    &&dados.pagamentos.every(p=>p&&/^\d{4}-\d{2}$/.test(p.mes||""));
+    &&dados.pagamentos.every(p=>p&&/^\d{4}-\d{2}$/.test(p.mes||""))
+    &&(dados.fichas==null||(Array.isArray(dados.fichas)&&dados.fichas.every(f=>f&&typeof f.id==="string"))); // backups antigos não têm fichas
 }
 // coloca os dados de um backup no app e atualiza todas as telas
 async function aplicarImport(dados){
@@ -2587,6 +2721,7 @@ function abrirDocumentos(){
   // na primeira vez, abre o primeiro documento; depois, mantém o que estava na tela
   if(!S.doc.aberto){S.doc.aberto=true;docEscolhe(S.cfg.documentos[0]?.id||"")}
   else{renderDocLista();renderDocPrevia()}
+  if(S.fi.aba==="fichas")abrirFichas();
 }
 $("#docLista").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b)docEscolhe(b.dataset.d)});
 $("#docTexto").addEventListener("input",renderDocPrevia);
@@ -2617,6 +2752,263 @@ $("#docImprimir").addEventListener("click",()=>{
   imprimir(folhaDocumento($("#docTexto").value),arq||"Documento");
 });
 
+/* ---------- FICHA DO PACIENTE (prontuário do consultório) ----------
+   Modelo baseado no Anexo 1 do Manual do Prontuário do CFO, resumido para caber em frente e verso.
+   Cada paciente é uma ficha da gaveta "fichas": dados, respostas de saúde e a lista de procedimentos.
+   A assinatura é sempre no papel. A ficha não lança nada na aba Consultório. */
+const TEXTO_DECLARACAO=`Declaro que entendi as perguntas sobre a minha saúde, que respondi com a verdade e que avisarei o cirurgião-dentista se algo mudar. Recebi, em linguagem simples, explicações sobre o meu caso, o tratamento proposto, as alternativas, os riscos e os custos, e pude tirar as minhas dúvidas. Sei que o resultado depende também da resposta do meu organismo, dos meus cuidados e do comparecimento às consultas, e que o plano de tratamento e o valor podem mudar, sempre com aviso e com a minha concordância. Autorizo a realização do tratamento e o registro dos meus dados neste prontuário, que é sigiloso.`;
+// só vai para a configuração quando ele muda o texto (abrir o app não grava nada)
+const declaracaoFicha=()=>S.cfg.fichaDados?.declaracao??TEXTO_DECLARACAO;
+const PERGUNTAS=[
+  ["tratamento","Está em tratamento médico?","Qual?"],
+  ["remedio","Toma algum remédio?","Quais?"],
+  ["alergia","Tem alergia a remédio, anestésico, látex ou outra?","A quê?"],
+  ["anestesia","Já passou mal com anestesia de dentista?","O que houve?"],
+  ["pressao","Tem pressão alta ou baixa?","Qual? Controlada?"],
+  ["coracao","Problema no coração, marca-passo, válvula ou endocardite?","Qual?"],
+  ["sangra","Sangra muito ao se cortar ou toma anticoagulante?","Qual?"],
+  ["diabetes","Tem diabetes?","Tipo? Controlada?"],
+  ["pulmao","Asma, bronquite ou outro problema respiratório?","Qual?"],
+  ["orgaos","Problema nos rins, fígado, estômago ou tireoide?","Qual?"],
+  ["infeccao","Hepatite, HIV, tuberculose ou outra infecção?","Qual?"],
+  ["ossos","Osteoporose ou remédio para os ossos (ex.: alendronato)?","Qual?"],
+  ["cancer","Já teve câncer, fez quimioterapia ou radioterapia?","Qual? Quando?"],
+  ["neuro","Convulsão, desmaios ou tratamento psicológico/psiquiátrico?","Qual?"],
+  ["gravida","Está grávida ou amamentando?","Quantas semanas?"],
+  ["habitos","Fuma, bebe ou usa outra substância?","Qual? Frequência?"],
+  ["cirurgia","Já fez cirurgia ou teve problema em tratamento de dente?","Qual?"]
+];
+// quais respostas "Sim" sobem para o quadro vermelho de atenção, no alto da folha
+const ALERTAS={alergia:"Alergia",anestesia:"Reação à anestesia",pressao:"Pressão",coracao:"Coração",sangra:"Sangramento/anticoagulante",diabetes:"Diabetes",ossos:"Osteoporose/remédio para os ossos",gravida:"Gestante/lactante"};
+const FI_CAMPOS=["paciente","data","nascimento","cpf","telefone","endereco","emergencia","responsavel","respCpf","queixa","pressao"];
+const copiaDe=o=>JSON.parse(JSON.stringify(o));
+const fichaVazia=()=>({id:null,...Object.fromEntries(FI_CAMPOS.map(k=>[k,""])),data:isoDate(new Date()),saude:{},procedimentos:[]});
+const fiTemConteudo=p=>!!(p.nome.trim()||p.dente.trim()||p.obs.trim()||String(p.valor??"").trim());
+const alertasDe=f=>Object.entries(ALERTAS).filter(([k])=>f.saude[k]?.r==="sim").map(([k,n])=>n+(f.saude[k].d?.trim()?": "+f.saude[k].d.trim():"")).join(" · ");
+
+/* as folhas: f=null sai em branco. Servem para a prévia e para a impressão */
+const marca=v=>`<u class="${v?"x":""}"></u>`; // quadradinho de marcar, desenhado para sair igual em qualquer aparelho
+const PAG_MAO=`${marca()} Pix &nbsp;${marca()} Dinheiro<br>${marca()} Débito &nbsp;${marca()} Crédito`;
+function fiTopo(titulo){
+  const D=S.cfg.orcDados||{};
+  return `<div class="fx-top">${LOGO_SVG}<div class="fx-tit"><div>${titulo}</div>
+    <p><b>${esc(D.nome||"")}</b>${D.cro?" · CRO: "+esc(D.cro):""}</p>${D.telefone||D.endereco?`<p>${[D.telefone&&"Tel.: "+D.telefone,D.endereco].filter(Boolean).map(esc).join(" · ")}</p>`:""}</div></div>`;
+}
+const fiCampo=(rot,val,col)=>`<div class="fx-c" style="grid-column:span ${col}"><b>${rot}</b><span>${esc(val||"")}</span></div>`;
+const fiDataBr=s=>s?brDate(s):"";
+function folhaFrente(f){
+  const v=f||fichaVazia(),D=S.cfg.orcDados||{};
+  return `<div class="fx fx-frente">${fiTopo("FICHA CLÍNICA DO PACIENTE")}
+    <div class="fx-g">${fiCampo("Nome:",v.paciente,9)}${fiCampo("Data:",f?fiDataBr(v.data):"",3)}
+      ${fiCampo("Nascimento:",fiDataBr(v.nascimento),4)}${fiCampo("CPF:",v.cpf,4)}${fiCampo("Telefone:",v.telefone,4)}
+      ${fiCampo("Endereço:",v.endereco,12)}
+      ${fiCampo("Contato de emergência:",v.emergencia,12)}
+      ${fiCampo("Responsável legal (menor de 18):",v.responsavel,8)}${fiCampo("CPF:",v.respCpf,4)}
+      ${fiCampo("Motivo da consulta:",v.queixa,12)}</div>
+    <div class="fx-al">ATENÇÃO (alergias e cuidados): ${esc(alertasDe(v))}</div>
+    <div class="fx-h">Saúde do paciente</div>
+    ${PERGUNTAS.map(([k,p,d])=>{const r=v.saude[k]||{},det=r.r==="sim"?(r.d||"").trim():"";
+      return `<div class="fx-q"><div>${p}</div><i>${marca(r.r==="nao")} Não &nbsp;${marca(r.r==="sim")} Sim</i><span>${det?esc(det):r.r==="nao"?"":`<em>${d}</em>`}</span></div>`}).join("")}
+    <div class="fx-g" style="margin-top:.5em">${fiCampo("Pressão arterial:",v.pressao,5)}${fiCampo("Outras informações:","",7)}</div>
+    <div class="fx-h">Declaração</div>
+    <p class="fx-dec">${esc(declaracaoFicha())}</p>
+    <p style="margin:.9em 0 0">${esc(D.cidade||"")}${D.cidade?", ":""}${f&&v.data?dataPorExtenso(v.data)+".":"_____ de __________________ de ________."}</p>
+    <div class="fx-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}${D.cro?"<br>CRO: "+esc(D.cro):""}</div></div></div>`;
+}
+const FI_LINHA=`<tr><td></td><td></td><td></td><td class="fx-pg">R$<br>${PAG_MAO}</td><td></td><td></td></tr>`;
+const FI_DENTES=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28,48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+function folhaProcs(f,vazias=0){
+  const v=f||fichaVazia(),ps=v.procedimentos.filter(fiTemConteudo);
+  return `<div class="fx fx-procs">${fiTopo("PROCEDIMENTOS REALIZADOS")}
+    <div class="fx-g">${fiCampo("Paciente:",v.paciente,8)}${fiCampo("CPF:",v.cpf,4)}</div>
+    <div class="fx-al">ATENÇÃO (alergias e cuidados): ${esc(alertasDe(v))}</div>
+    <div class="fx-h">Dentes (marque à mão)</div>
+    <div class="fx-od">${FI_DENTES.map(n=>`<span>${n}</span>`).join("")}</div>
+    <div class="fx-h">Evolução do tratamento</div>
+    <table><colgroup><col style="width:12%"><col style="width:9%"><col><col style="width:20%"><col style="width:20%"><col style="width:13%"></colgroup>
+      <thead><tr><th>Data</th><th>Dente / região</th><th>O que foi feito, materiais e orientações</th><th>Valor e pagamento</th><th>Assinatura do paciente ou responsável</th><th>Assinatura do dentista</th></tr></thead>
+      <tbody>${ps.map(p=>{const val=num(p.valor);
+        return `<tr><td>${fiDataBr(p.data)}</td><td>${esc(p.dente)}</td><td><b>${esc(p.nome)}</b>${p.obs.trim()?`<small>${esc(p.obs.trim())}</small>`:""}</td><td class="fx-pg">${Number.isFinite(val)?`<b>${brl(val)}</b>`:"R$"}<br>${p.pag==="pendente"?"A pagar":FORMAS[p.pag]?"Pago: "+FORMAS[p.pag]:PAG_MAO}</td><td></td><td></td></tr>`}).join("")}${FI_LINHA.repeat(vazias)}</tbody></table>
+    <p class="fx-nt">Ao assinar a linha, o paciente confirma que o procedimento foi feito, que recebeu as orientações e que o valor e o pagamento estão corretos.</p></div>`;
+}
+/* na hora de imprimir: mede as folhas com as letras deste aparelho. 250 mm cabe no A4 e na folha Carta.
+   A frente diminui a letra se precisar; a de procedimentos ganha linhas em branco até encher a folha */
+function ajustarFicha(){
+  const p=$("#print"),mm=96/25.4,LIMITE=250;
+  p.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:178mm;background:#fff;color:#111"; // 178 mm = largura útil (210 − 2 × 16)
+  const solto=fs=>`aspect-ratio:auto;padding:0;border:0;overflow:visible;font-size:${fs}pt`;
+  const alt=d=>d.getBoundingClientRect().height/mm;
+  const fr=$("#print .fx-frente"),pr=$("#print .fx-procs");
+  if(fr){
+    let fs=9.5;fr.style.cssText=solto(fs);
+    while(alt(fr)>LIMITE&&fs>6.5){fs-=.25;fr.style.cssText=solto(fs)}
+    fr.style.cssText=`font-size:${fs}pt`;
+  }
+  if(pr){
+    pr.style.cssText=solto(9.5);
+    const tb=pr.querySelector("tbody");
+    for(let i=0;i<30&&alt(pr)<=LIMITE;i++){tb.insertAdjacentHTML("beforeend",FI_LINHA);if(alt(pr)>LIMITE){tb.lastElementChild.remove();break}}
+    pr.style.cssText="";
+  }
+  p.style.cssText="";
+}
+const imprimirFicha=(f,so)=>imprimir((so?"":folhaFrente(f))+folhaProcs(f),"Ficha_"+(f?f.data:"em_branco")); // o nome do arquivo não leva o nome do paciente
+
+/* a tela */
+function fiTotais(){
+  const ps=S.fi.f.procedimentos.filter(fiTemConteudo),soma=l=>r2(l.reduce((s,p)=>s+r2(num(p.valor)||0),0));
+  $("#fiTotal").textContent=brl(soma(ps));$("#fiPago").textContent=brl(soma(ps.filter(p=>FORMAS[p.pag])));
+  $("#fiPrevia").innerHTML=folhaFrente(S.fi.f)+folhaProcs(S.fi.f,Math.max(0,8-ps.length));
+}
+function fiMudou(){S.fi.sujo=true;fiTotais()}
+function fiRenderSaude(){
+  $("#fiSaude").innerHTML=PERGUNTAS.map(([k,p,d])=>{const r=S.fi.f.saude[k]||{};
+    return `<div class="fi-q${r.r==="sim"?" sim":""}" data-k="${k}"><span>${p}</span><span class="seg"><button type="button" data-r="nao" aria-pressed="${r.r==="nao"}">Não</button><button type="button" data-r="sim" aria-pressed="${r.r==="sim"}">Sim</button></span>
+      ${r.r==="sim"?`<input type="text" value="${esc(r.d||"")}" placeholder="${d}" aria-label="${p} ${d}" autocomplete="off">`:""}</div>`}).join("");
+}
+function fiRenderProcs(){
+  $("#fiTabela").innerHTML=(S.cfg.procsConsultorio||[]).map(p=>`<option value="${esc(p.nome)}">`).join("");
+  $("#fiProcs").innerHTML=S.fi.f.procedimentos.map((p,i)=>`<div class="fi-pr" data-i="${i}">
+    <div class="orc-lin"><label class="field">Data<input type="date" data-p="data" value="${esc(p.data)}"></label>
+      <label class="field">Dente ou região<input type="text" data-p="dente" value="${esc(p.dente)}" placeholder="Ex.: 36" autocomplete="off"></label></div>
+    <label class="field">Procedimento<input type="text" data-p="nome" list="fiTabela" value="${esc(p.nome)}" placeholder="Ex.: Restauração em resina" autocomplete="off"></label>
+    <label class="field">Detalhes (anestesia, materiais, orientações)<textarea data-p="obs" rows="2">${esc(p.obs)}</textarea></label>
+    <div class="orc-lin"><label class="field">Valor (R$)<input type="number" data-p="valor" min="0" step="0.01" value="${esc(p.valor)}"></label>
+      <label class="field">Pagamento<select data-p="pag">${[["","Marcar à mão"],["pendente","A pagar"],...Object.entries(FORMAS)].map(([k,n])=>`<option value="${k}"${p.pag===k?" selected":""}>${FORMAS[k]?"Pago: ":""}${n}</option>`).join("")}</select></label></div>
+    <div><button class="btn small ghost" type="button" data-tira>Tirar este procedimento</button></div></div>`).join("");
+}
+function fiAbrir(f){
+  const I=S.fi;
+  I.f=f?{...fichaVazia(),...copiaDe(f)}:fichaVazia();I.base=f?.atualizadoEm||null;I.sujo=false;I.seguir=null;
+  $$("#docFichas [data-f]").forEach(el=>el.value=I.f[el.dataset.f]||"");
+  $("#fiTitulo").textContent=f?"Ficha de "+f.paciente:"Nova ficha";
+  $("#fiConfirma").innerHTML="";
+  fiRenderSaude();fiRenderProcs();fiTotais();fiRenderLista();
+}
+// pergunta dentro da própria tela; "fn" só roda se ele confirmar
+function fiPerguntar(texto,sim,fn){
+  S.fi.seguir=fn;
+  $("#fiConfirma").innerHTML=`<div class="confirm"><span>${texto}</span><button class="btn small danger" type="button" data-fc="sim">${sim}</button><button class="btn small ghost" type="button" data-fc="nao">Voltar</button></div>`;
+  $("#fiTitulo").scrollIntoView({block:"center"});
+}
+function fiTrocar(f){
+  if(S.fi.sujo)fiPerguntar("Esta ficha tem mudanças que você ainda não salvou.","Descartar mudanças",()=>fiAbrir(f));
+  else{fiAbrir(f);$("#fiTitulo").scrollIntoView({block:"center"})}
+}
+$("#fiConfirma").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-fc]");if(!b)return;
+  const fn=S.fi.seguir;S.fi.seguir=null;$("#fiConfirma").innerHTML="";
+  if(b.dataset.fc==="sim")fn?.();
+});
+async function fiRecarregar(){
+  const I=S.fi;if(!S.db)return;
+  try{I.lista=await listarTodos("fichas")}catch{toast("Não consegui carregar as fichas");return}
+  // chegou versão nova da ficha aberta e nada foi mudado aqui: mostra a nova
+  if(I.f?.id&&!I.sujo){const n=I.lista.find(x=>x.id===I.f.id);if(!n||n.atualizadoEm!==I.base){fiAbrir(n||null);return}}
+  fiRenderLista();
+}
+async function abrirFichas(){
+  $("#fiDecl").value=declaracaoFicha();
+  if(!S.fi.f)fiAbrir(null);else{fiRenderProcs();fiTotais()}
+  await fiRecarregar();
+}
+$("#docAba").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-ab]");if(!b)return;
+  S.fi.aba=b.dataset.ab;
+  $$("#docAba button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("#docFichas").hidden=S.fi.aba!=="fichas";$("#docFolhas").hidden=S.fi.aba==="fichas";
+  if(S.fi.aba==="fichas")abrirFichas();
+});
+$("#docFichas").addEventListener("input",e=>{
+  const el=e.target,f=S.fi.f;
+  if(el.dataset.f){f[el.dataset.f]=el.value;fiMudou()}
+  else if(el.closest("#fiSaude")){f.saude[el.closest(".fi-q").dataset.k].d=el.value;fiMudou()}
+  else if(el.dataset.p){
+    const bloco=el.closest(".fi-pr"),p=f.procedimentos[bloco.dataset.i];p[el.dataset.p]=el.value;
+    // escolheu um procedimento da tabela e ainda não há valor: traz o preço
+    if(el.dataset.p==="nome"&&!String(p.valor).trim()){
+      const t=(S.cfg.procsConsultorio||[]).find(x=>x.nome===el.value);
+      if(Number(t?.valor)){p.valor=String(t.valor);bloco.querySelector('[data-p="valor"]').value=p.valor}
+    }
+    fiMudou();
+  }
+});
+$("#fiSaude").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-r]");if(!b)return;
+  const k=b.closest(".fi-q").dataset.k,s=S.fi.f.saude,r=b.dataset.r;
+  if(s[k]?.r===r)delete s[k];else s[k]={r,d:r==="sim"?s[k]?.d||"":""}; // clicar de novo desmarca
+  fiRenderSaude();fiMudou();
+  if(s[k]?.r==="sim")$(`#fiSaude [data-k="${k}"] input`)?.focus();
+});
+$("#fiNaos").addEventListener("click",()=>{PERGUNTAS.forEach(([k])=>{if(!S.fi.f.saude[k])S.fi.f.saude[k]={r:"nao",d:""}});fiRenderSaude();fiMudou()});
+$("#fiAddProc").addEventListener("click",()=>{
+  S.fi.f.procedimentos.push({id:"fp_"+Date.now().toString(36)+uid(),data:isoDate(new Date()),dente:"",nome:"",obs:"",valor:"",pag:""});
+  fiRenderProcs();fiMudou();$("#fiProcs .fi-pr:last-child [data-p=dente]").focus();
+});
+$("#fiProcs").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tira]");if(!b)return;
+  const p=S.fi.f.procedimentos[b.closest(".fi-pr").dataset.i];
+  const tirar=()=>{S.fi.f.procedimentos=S.fi.f.procedimentos.filter(x=>x!==p);fiRenderProcs();fiMudou()};
+  if(fiTemConteudo(p))fiPerguntar(`Tirar <b>${esc(p.nome||"este procedimento")}</b> da ficha?`,"Sim, tirar",tirar);else tirar();
+});
+$("#fiNova").addEventListener("click",()=>fiTrocar(null));
+async function fiGravar(depois,forcar){
+  const I=S.fi,f=I.f;if(I.salvando)return;
+  if(!f.paciente.trim()){toast("Escreva o nome do paciente");$("#fiPaciente").focus();return}
+  if(!f.data){toast("Escolha a data da ficha");$("#fiData").focus();return}
+  const ruim=f.procedimentos.findIndex(p=>fiTemConteudo(p)&&(!p.nome.trim()||!p.data||num(p.valor)<0));
+  if(ruim>=0){toast("Confira a data, o nome e o valor do procedimento");$(`#fiProcs [data-i="${ruim}"] [data-p=nome]`).focus();return}
+  I.salvando=true;
+  let doc;
+  try{
+    // outro aparelho mudou (ou apagou) esta ficha depois que ela foi aberta aqui: pergunta antes de trocar
+    if(f.id&&!forcar){
+      const atual=await pedido(loja("fichas").get(f.id));
+      if((atual?.atualizadoEm||null)!==I.base){
+        fiPerguntar("Esta ficha foi mudada ou apagada em outro aparelho. Se salvar, vale a que está nesta tela.","Salvar a desta tela",()=>fiGravar(depois,true));return}
+    }
+    const agora=new Date().toISOString();
+    doc={...copiaDe(f),id:f.id||"fi_"+Date.now().toString(36)+uid(),paciente:f.paciente.trim(),criadoEm:f.criadoEm||agora,atualizadoEm:agora};
+    doc.procedimentos=doc.procedimentos.filter(fiTemConteudo).map(p=>({...p,nome:p.nome.trim(),dente:p.dente.trim(),valor:Number.isFinite(num(p.valor))?r2(num(p.valor)):""}))
+      .sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:0); // em ordem de data, como o CFO pede
+    await gravar("fichas",doc);
+  }catch(err){console.warn("ficha",err);toast("Não foi possível salvar a ficha");return}
+  finally{I.salvando=false}
+  I.lista=I.lista.filter(x=>x.id!==doc.id);I.lista.push(doc);
+  lembrar(S.pacCon,doc.paciente);fiAbrir(doc);toast("Ficha salva");
+  depois?.(doc);
+}
+$("#fiSalvar").addEventListener("click",()=>fiGravar());
+$("#fiImprimir").addEventListener("click",()=>fiGravar(d=>imprimirFicha(d)));
+$("#fiSoProc").addEventListener("click",()=>fiGravar(d=>imprimirFicha(d,true)));
+$("#fiBranco").addEventListener("click",()=>imprimirFicha(null));
+$("#fiBrancoProc").addEventListener("click",()=>imprimirFicha(null,true));
+function fiRenderLista(){
+  const I=S.fi,q=norm($("#fiBusca").value);
+  const l=I.lista.filter(f=>!q||norm(f.paciente).includes(q)).sort((a,b)=>a.paciente.localeCompare(b.paciente,"pt-BR"));
+  $("#fiLista").innerHTML=l.length?l.map(f=>{const n=f.procedimentos.length,al=alertasDe(f),ult=f.procedimentos[n-1];
+    return `<div class="row${I.f?.id===f.id?" editing":""}" data-id="${esc(f.id)}"><div class="who">${esc(f.paciente)}${al?` <span class="badge pend">Atenção</span>`:""}</div><div class="amt num"><small>${n} procedimento${n===1?"":"s"}</small></div>
+    <div class="what">${ult?`Último: ${esc(ult.nome)}, em ${brDate(ult.data)}`:`Ficha de ${brDate(f.data)}`}${al?`<br>${esc(al)}`:""}</div>
+    <div class="acts"><button class="btn small ghost" type="button" data-a="abrir">Abrir</button><button class="btn small ghost" type="button" data-a="imp">Imprimir</button><button class="btn small ghost" type="button" data-a="del">Excluir</button></div>
+    ${I.confirmDel===f.id?`<div class="confirm"><span>Excluir a ficha de <b>${esc(f.paciente)}</b>? O prontuário deve ser guardado por anos, mesmo depois do fim do tratamento.</span><button class="btn small danger" type="button" data-a="sim">Sim, excluir</button><button class="btn small ghost" type="button" data-a="nao">Não</button></div>`:""}</div>`}).join("")
+    :`<div class="empty">${q?"Nenhuma ficha encontrada.":"Nenhuma ficha salva ainda."}</div>`;
+}
+$("#fiBusca").addEventListener("input",fiRenderLista);
+$("#fiLista").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const I=S.fi,id=b.closest(".row").dataset.id,f=I.lista.find(x=>x.id===id),a=b.dataset.a;if(!f)return;
+  if(a==="abrir")fiTrocar(f);
+  else if(a==="imp")imprimirFicha(f);
+  else if(a==="del"||a==="nao"){I.confirmDel=a==="del"?id:null;fiRenderLista()}
+  else if(a==="sim"){
+    try{await apagar("fichas",id)}catch{toast("Não foi possível excluir a ficha");return}
+    I.lista=I.lista.filter(x=>x.id!==id);I.confirmDel=null;toast("Ficha excluída");
+    if(I.f?.id===id)fiAbrir(null);else fiRenderLista();
+  }
+});
+$("#fiDecl").addEventListener("input",e=>{S.cfg.fichaDados={...S.cfg.fichaDados,declaracao:e.target.value};fiTotais()});
+$("#fiDecl").addEventListener("change",async()=>{try{await salvarConfig(S.cfg)}catch{toast("Não foi possível salvar a declaração")}});
+
 /* ---------- NUVEM (Supabase): celular e computador com os mesmos dados ----------
    Numa analogia: cada aparelho tem o seu "caderno" (o banco do navegador) e a nuvem é o "cofre".
    - Toda ficha gravada ou apagada aqui entra numa fila. O app envia a fila para o cofre assim que houver internet.
@@ -2627,7 +3019,7 @@ $("#docImprimir").addEventListener("click",()=>{
 const NUVEM_URL="https://hgrrerugvdawotqfkzle.supabase.co"; // banco de TESTE
 const NUVEM_CHAVE="sb_publishable_PrJPlzvaNqEmnQY3SagVIQ_I4KowHKz"; // chave pública: pode ficar no arquivo (quem protege os dados é o login)
 const NUVEM_SESSAO="meus-plantoes-nuvem-TESTE"; // nome do lugar onde o navegador lembra o seu login
-const CHAVE_LOJA={atendimentos:"id",plantoes:"data",consultorio:"id",pagamentos:"mes"}; // o campo que identifica cada ficha
+const CHAVE_LOJA={atendimentos:"id",plantoes:"data",consultorio:"id",pagamentos:"mes",fichas:"id"}; // o campo que identifica cada ficha
 // estado: iniciando | semlib (abriu sem internet) | login | conectando | erroini | conflito | ok
 S.nuvem={cli:null,user:null,estado:"iniciando",fila:{},seq:0,local:{},enviando:false,baixando:false,erro:null,
   ultimaSinc:null,timer:null,conflito:null,pend:null,esperaFoco:false,semear:false};
@@ -2788,6 +3180,7 @@ async function nuvemAtualizarTela(cfgMudou,avisar){
   await carregarListas();
   await ensureMonth(S.loadedMonth||S.day.slice(0,7),true); // já redesenha Plantão, Mês, Consultório e Resumo
   if(S.view==="age")carregarAgenda();
+  if(S.view==="doc"&&S.fi.aba==="fichas")await fiRecarregar();
   atualizarAviso();
   if(p.avisar)toast("Chegaram dados de outro aparelho");
 }
