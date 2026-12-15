@@ -206,6 +206,20 @@ tr.click:hover td{background:var(--surface-2)}
 .rx-comp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .rx-comp p{margin:0 0 .15em}
 .rx-rod{border-top:1px solid #333;margin-top:1em;padding-top:6px;text-align:center;font-weight:700;white-space:pre-wrap}
+/* pedido de tomografia e atestado: o papel do pronto-socorro */
+.px-tela{container-type:inline-size}
+.px{background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:2.016cqw;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:210/297;padding:5.71% 9.52%;border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}
+.px *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.px .rx-top{border-right:0;padding:1em 0}
+.px .rx-marca{font-size:2.5em}
+.px-ped .rx-top{border-top:1px solid #555}
+.px-ped .px-txt{font-family:"Times New Roman",Times,serif;font-size:1.4em}
+.px-tit{text-align:center}
+.px-ate .px-tit{font-size:1.35em;font-weight:700;text-decoration:underline}
+.px-ate .px-corpo{text-align:justify;text-indent:3em}
+.px-data{text-align:center}
+.px-ass{margin:5em auto 0;width:60%;border-top:1px solid #333;text-align:center;padding-top:3px;font-family:Arial,Helvetica,sans-serif}
+.px-ped .px-txt .px-ass{font-size:.714em}
 /* orçamentos: a folha (.ox) é branca como o papel, com detalhes em azul-marinho e dourado da logo */
 #orcPrevia{container-type:inline-size}
 .proc.orc{flex-wrap:wrap}
@@ -410,6 +424,8 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
   @page receita{size:A4;margin:12mm 20mm}
   #print .rx{page:receita;font-size:13pt;border:0;border-radius:0;padding:0;aspect-ratio:auto;min-height:270mm}
   #print .rx+.rx{break-before:page} /* a quebra fica ANTES da 2ª via (nunca depois da última, para não sobrar folha em branco no fim) */
+  /* pedido de tomografia e atestado: 1 folha, no A4 e na Carta */
+  #print .px{page:receita;font-size:12pt;border:0;border-radius:0;padding:0;aspect-ratio:auto;min-height:245mm}
   /* orçamento: folha A4 em pé; se tiver muitos itens, a tabela continua na folha seguinte */
   @page orcamento{size:A4;margin:14mm 16mm}
   #print .ox{page:orcamento;font-size:11pt;border:0;border-radius:0;padding:0;aspect-ratio:auto;min-height:268mm}
@@ -561,6 +577,8 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
       <button type="button" data-ab="folhas" aria-pressed="true">Folhas prontas</button>
       <button type="button" data-ab="fichas" aria-pressed="false">Fichas de pacientes</button>
       <button type="button" data-ab="termo" aria-pressed="false">Termo de extração</button>
+      <button type="button" data-ab="pedido" aria-pressed="false">Pedido de tomografia</button>
+      <button type="button" data-ab="atestado" aria-pressed="false">Atestado</button>
     </div>
     <!-- FICHA DO PACIENTE (prontuário do consultório) -->
     <div class="rec-grid" id="docFichas" hidden>
@@ -671,6 +689,44 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
         <h2>Prévia das folhas</h2>
         <div id="tePrevia"></div>
       </div>
+    </div>
+    <!-- PEDIDO DE TOMOGRAFIA (papel do pronto-socorro, para o convênio) -->
+    <div class="rec-grid" id="docPedido" hidden>
+      <div class="ag-lado">
+        <div class="panel" style="display:grid;gap:14px">
+          <div class="sechead"><h2>Pedido de tomografia</h2><button class="btn small ghost" type="button" id="peLimpar">Limpar</button></div>
+          <label class="field">Nome do paciente<input type="text" id="pePaciente" autocomplete="off"></label>
+          <label class="field">Dente ou região<input type="text" id="peRegiao" placeholder="Ex.: 38, ou posterior da mandíbula" autocomplete="off"></label>
+          <div class="field">Convênio<div class="seg" id="peConvenio">
+            <button type="button" data-cv="IPASGO" aria-pressed="true">IPASGO</button>
+            <button type="button" data-cv="UNIMED" aria-pressed="false">Unimed</button></div></div>
+          <label class="field">Data<input type="date" id="peData"></label>
+          <label class="field">Justificativa<textarea id="peJust" rows="4"></textarea>
+            <span class="hint">Já vem com o seu texto. Se este paciente for diferente, mude aqui: vale só para este pedido.</span></label>
+          <div class="formactions"><button class="btn primary" type="button" id="peImprimir">Imprimir pedido</button></div>
+          <span class="hint">O que você preenche aqui não fica salvo no app.</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:8px;align-content:start"><h2>Prévia da folha</h2><div class="px-tela" id="pePrevia"></div></div>
+    </div>
+    <!-- ATESTADO (papel do pronto-socorro) -->
+    <div class="rec-grid" id="docAtestado" hidden>
+      <div class="ag-lado">
+        <div class="panel" style="display:grid;gap:14px">
+          <div class="sechead"><h2>Atestado</h2><button class="btn small ghost" type="button" id="atLimpar">Limpar</button></div>
+          <label class="field">Nome do paciente<input type="text" id="atPaciente" autocomplete="off"></label>
+          <div class="orc-lin">
+            <label class="field">Data<input type="date" id="atData"></label>
+            <label class="field">Repouso<select id="atDias"></select></label>
+          </div>
+          <label class="field">CID<input type="text" id="atCid" list="atCids" placeholder="Ex.: K08.1" autocomplete="off">
+            <span class="hint">Digite o código ou escolha na lista. Em branco, o atestado sai sem a linha do CID.</span></label>
+          <datalist id="atCids"></datalist>
+          <div class="formactions"><button class="btn primary" type="button" id="atImprimir">Imprimir atestado</button></div>
+          <span class="hint">O que você preenche aqui não fica salvo no app.</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:8px;align-content:start"><h2>Prévia da folha</h2><div class="px-tela" id="atPrevia"></div></div>
     </div>
     <div class="rec-grid" id="docFolhas">
       <div class="ag-lado">
@@ -2823,7 +2879,7 @@ function abrirDocumentos(){
   // na primeira vez, abre o primeiro documento; depois, mantém o que estava na tela
   if(!S.doc.aberto){S.doc.aberto=true;docEscolhe(S.cfg.documentos[0]?.id||"")}
   else{renderDocLista();renderDocPrevia()}
-  if(S.fi.aba==="fichas")abrirFichas();else if(S.fi.aba==="termo")abrirTermo();
+  if(S.fi.aba==="fichas")abrirFichas();else if(S.fi.aba==="termo")abrirTermo();else if(S.fi.aba==="pedido"||S.fi.aba==="atestado")abrirPapelPs();
 }
 $("#docLista").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b)docEscolhe(b.dataset.d)});
 $("#docTexto").addEventListener("input",renderDocPrevia);
@@ -3086,7 +3142,8 @@ $("#docAba").addEventListener("click",e=>{
   S.fi.aba=b.dataset.ab;
   $$("#docAba button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   $("#docFichas").hidden=S.fi.aba!=="fichas";$("#docFolhas").hidden=S.fi.aba!=="folhas";$("#docTermo").hidden=S.fi.aba!=="termo";
-  if(S.fi.aba==="fichas")abrirFichas();else if(S.fi.aba==="termo")abrirTermo();
+  $("#docPedido").hidden=S.fi.aba!=="pedido";$("#docAtestado").hidden=S.fi.aba!=="atestado";
+  if(S.fi.aba==="fichas")abrirFichas();else if(S.fi.aba==="termo")abrirTermo();else if(S.fi.aba==="pedido"||S.fi.aba==="atestado")abrirPapelPs();
 });
 $("#docFichas").addEventListener("input",e=>{
   const el=e.target,f=S.fi.f;
@@ -3343,6 +3400,90 @@ $("#teImprimir").addEventListener("click",()=>{
   if(!t.paciente.trim()){toast("Escreva o nome do paciente");$("#tePaciente").focus();return}
   if(!t.dente.trim()){toast("Escreva qual dente vai ser extraído");$("#teDente").focus();return}
   imprimir(folhasTermo(t),"Termo_extracao_"+(t.data||isoDate(new Date()))); // sem o nome do paciente no arquivo
+});
+
+/* ---------- PEDIDO DE TOMOGRAFIA e ATESTADO (papel do pronto-socorro) ----------
+   Copiados dos papéis que o PS usa. Nada do paciente é guardado: só existe na tela e na folha. */
+const JUST_TOMO="Paciente com muita dor, dor difusa. Necessita de exame de imagem para melhor diagnóstico. Suspeita de fratura radicular, mobilidade grau III. Sem sondagem.";
+const DIAS_EXT=["","um dia","dois dias","três dias","quatro dias","cinco dias","seis dias","sete dias"];
+// códigos da CID-10 comuns no pronto-socorro, só como sugestão
+const CIDS=[["K08.1","Perda de dentes por acidente, extração ou doença periodontal"],["K08.3","Raiz dentária retida"],["K01.1","Dentes impactados"],
+  ["K02.1","Cárie da dentina"],["K04.0","Pulpite"],["K04.4","Periodontite apical aguda"],["K04.7","Abscesso periapical sem fístula"],
+  ["K05.2","Periodontite aguda"],["K10.3","Alveolite"],["S02.5","Fratura de dente"]];
+const PX={dataAuto:""};
+function papelPs(tipo,meio){
+  const R=S.cfg.receita||{},nome=(R.nome||S.cfg.nome||"").trim();
+  const prof=nome?(/^dra?\.?\s/i.test(nome)?nome:"Dr. "+nome):"";
+  return `<div class="px px-${tipo}">
+    <div class="rx-top"><div class="rx-cruz">24 h</div><div class="rx-marca">PRONTO SOCORRO EM<br>ODONTOLOGIA</div></div>
+    ${meio(`<div class="px-ass">${esc(prof)}<br>Cirurgião-dentista<br>CRO: ${esc(R.cro||MEU_CRO)}</div>`)}
+    <div class="rx-rod">${esc(R.rodape||"")}</div>
+  </div>`;
+}
+// "Goiânia, 01 de dezembro de 2026." (dia com dois números, como no papel)
+const dataPapel=d=>`${esc(S.cfg.receita?.cidade||"Goiânia")}, ${d?dataPorExtenso(d).replace(/^(\d) /,"0$1 "):"____ de ______________ de ______"}.`;
+// "38" vira "região do dente 38"; "38 e 48" vira "região dos dentes 38 e 48"; texto vira "região ..."
+function regiaoTomo(v){
+  const t=v.trim().replace(/\.+$/,"");
+  if(!t)return "região do dente ____";
+  if(/^regi(ão|ao|ões|oes)\b/i.test(t)||/^regi/i.test(t))return t;
+  const semDente=t.replace(/^dentes?\s+/i,"");
+  if(/^\d/.test(semDente))return (semDente.match(/\d+/g).length>1?"região dos dentes ":"região do dente ")+semDente;
+  return "região "+t;
+}
+function folhaPedido(){
+  const cv=$("#peConvenio [aria-pressed=true]").dataset.cv;
+  return papelPs("ped",ass=>`<div class="px-txt px-tit">PEDIDO DE RADIOGRAFIA</div>
+    <div class="px-txt">Paciente: ${esc($("#pePaciente").value.trim())}</div>
+    <div class="px-txt">1-Tomografia computadorizada de alta resolução CS9600 ${esc(regiaoTomo($("#peRegiao").value))}.</div>
+    <div class="px-txt">Convênio: <b>${esc(cv)}</b></div>
+    <div class="px-txt">Justificativa: ${esc($("#peJust").value.trim())}</div>
+    <div class="px-txt px-data">${dataPapel($("#peData").value)}${ass}</div>`);
+}
+function folhaAtestado(){
+  const n=+$("#atDias").value,cid=$("#atCid").value.trim().toUpperCase().replace(/^CID\W*/,"");
+  return papelPs("ate",ass=>`<div class="px-tit">ATESTADO</div>
+    <div class="px-corpo">Atesto para os devidos fins que o(a) paciente Sr.(a) <b>${esc($("#atPaciente").value.trim())||"______________________________"}</b>, esteve em procedimento odontológico no <u>Pronto Socorro em Odontologia 24hs</u> e necessita de ${n*24} horas (${DIAS_EXT[n]}) de repouso absoluto.</div>
+    ${cid?`<div><b>CID ${esc(cid)}</b></div>`:""}
+    <div class="px-data">${dataPapel($("#atData").value)}${ass}</div>
+    <div></div>`);
+}
+function renderPapelPs(){$("#pePrevia").innerHTML=folhaPedido();$("#atPrevia").innerHTML=folhaAtestado()}
+function abrirPapelPs(){
+  const hoje=isoDate(new Date());
+  // a data começa em hoje; se o app ficou aberto de um dia para o outro, acompanha (a não ser que ele tenha mudado)
+  ["#peData","#atData"].forEach(s=>{const e=$(s);if(!e.value||e.value===PX.dataAuto)e.value=hoje});
+  PX.dataAuto=hoje;
+  if(!$("#atDias").options.length){
+    $("#atDias").innerHTML=DIAS_EXT.slice(1).map((t,i)=>`<option value="${i+1}"${i===1?" selected":""}>${(i+1)*24} horas (${t})</option>`).join("");
+    $("#atCids").innerHTML=CIDS.map(([c,t])=>`<option value="${c}">${esc(t)}</option>`).join("");
+    $("#peJust").value=JUST_TOMO;
+  }
+  renderPapelPs();
+}
+["#docPedido","#docAtestado"].forEach(s=>$(s).addEventListener("input",renderPapelPs));
+$("#peConvenio").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-cv]");if(!b)return;
+  $$("#peConvenio button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPapelPs();
+});
+$("#peLimpar").addEventListener("click",()=>{
+  $("#pePaciente").value=$("#peRegiao").value=$("#peData").value="";$("#peJust").value=JUST_TOMO;
+  $$("#peConvenio button").forEach((x,i)=>x.setAttribute("aria-pressed",i===0));abrirPapelPs();
+});
+$("#atLimpar").addEventListener("click",()=>{$("#atPaciente").value=$("#atCid").value=$("#atData").value="";$("#atDias").value="2";abrirPapelPs()});
+// confere os campos obrigatórios antes de imprimir; o nome do arquivo não leva o nome do paciente
+function faltaCampo(lista){
+  const f=lista.find(([s])=>!$(s).value.trim());
+  if(f){toast(f[1]);$(f[0]).focus()}
+  return !!f;
+}
+$("#peImprimir").addEventListener("click",()=>{
+  if(faltaCampo([["#pePaciente","Escreva o nome do paciente"],["#peRegiao","Escreva o dente ou a região"],["#peData","Escolha a data"],["#peJust","Escreva a justificativa"]]))return;
+  imprimir(folhaPedido(),"Pedido_tomografia_"+$("#peData").value);
+});
+$("#atImprimir").addEventListener("click",()=>{
+  if(faltaCampo([["#atPaciente","Escreva o nome do paciente"],["#atData","Escolha a data"]]))return;
+  imprimir(folhaAtestado(),"Atestado_"+$("#atData").value);
 });
 
 /* ---------- GUIA NUTRICIONAL e folhas com a logo ----------
