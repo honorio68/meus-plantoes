@@ -257,7 +257,7 @@ tr.click:hover td{background:var(--surface-2)}
 .dx-esp{height:.45em}
 .dx-rod{border-top:2.5px solid #222;margin-top:.8em;padding-top:.45em;text-align:center;color:var(--vm);font-family:Arial,Helvetica,sans-serif;font-size:1.05em;line-height:1.3;white-space:pre-wrap}
 /* ficha do paciente (prontuário): folha A4 com a logo, no mesmo azul-marinho e dourado do orçamento */
-#fiPrevia{container-type:inline-size;display:grid;gap:12px}
+#fiPrevia,#tePrevia{container-type:inline-size;display:grid;gap:12px}
 .fi-aba{margin-bottom:16px}
 .fi-sau{display:grid;gap:8px}
 .fi-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px}
@@ -266,7 +266,7 @@ tr.click:hover td{background:var(--surface-2)}
 .fi-q .seg button{padding:4px 12px;font-size:.85rem}
 .fi-q input{grid-column:1/-1}
 .fi-pr{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px}
-#docFichas select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+#docFichas select,#docTermo select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
 .fx{--nv:#0b1f3a;--dr:#a8842f;background:#fff;color:#1a2230;font-family:Arial,Helvetica,sans-serif;font-size:1.58cqw;line-height:1.3;aspect-ratio:210/297;padding:5.7% 7.62%;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .fx *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .fx-top{display:flex;align-items:center;gap:1.2em;padding-bottom:.6em;border-bottom:2px solid var(--dr);margin-bottom:.8em}
@@ -300,6 +300,37 @@ tr.click:hover td{background:var(--surface-2)}
 .fx tr{break-inside:avoid}
 .fx td.fx-pg{font-size:.85em;line-height:1.45}
 .fx-nt{margin:.5em 0 0;color:#47536a;font-size:.9em}
+/* ficha simples (1 folha) e termo de extração: --fs é o tamanho da letra em pontos, medido antes de mostrar */
+.fx-simples,.fx-termo{font-size:calc(var(--fs)*.168cqw)}
+.fx-simples .ox-logo,.fx-termo .ox-logo{width:6.4em;height:6.4em}
+.fx-simples .fx-top,.fx-termo .fx-top{padding-bottom:.4em;margin-bottom:.5em}
+.fx-simples .fx-g,.fx-termo .fx-g{gap:.25em 1em}
+.fx-simples .fx-h{margin:.6em 0 .3em}
+.fx-simples .fx-dec{font-size:.93em;line-height:1.22}
+.fs-sd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4em}
+.fs-sd div{display:grid;grid-template-columns:minmax(0,1.75fr) auto minmax(0,1fr);gap:0 .5em;align-items:end;border-bottom:1px solid #d9dee6;min-height:1.75em;padding:.1em 0}
+.fs-sd span{font-size:.94em}
+.fs-sd i{font-style:normal;white-space:nowrap}
+.fs-sd em{font-style:normal;font-weight:700;overflow-wrap:anywhere}
+.fs-as{margin-top:2.5em}
+.fx-simples td{height:5.6em}
+.fs-oq{min-height:2.7em}
+.fs-ex{display:flex;flex-wrap:wrap;gap:.15em .9em;font-size:.85em;color:#333d4f;margin-top:.2em}
+.fs-ex span{white-space:nowrap}
+.fx-termo .fx-h{margin:.6em 0 .25em;text-transform:none;font-size:1em;letter-spacing:.02em}
+.te-p{margin:.18em 0;text-align:justify}
+.te-i{padding-left:1em;position:relative}
+.te-i:before{content:"";position:absolute;left:.2em;top:.5em;width:.32em;height:.32em;border-radius:50%;background:var(--dr)}
+.te-tp{margin:.6em 0 0;display:flex;flex-wrap:wrap;gap:.2em 1.2em}
+.te-cs{border:1.5px solid #b3261e;border-radius:.4em;padding:.4em .7em;margin-top:.6em;display:grid;gap:.15em}
+.te-cs>b{color:#b3261e}
+.te-cs div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5em;align-items:baseline}
+.te-ou{display:flex;gap:.4em}
+.te-ou i{flex:1;font-style:normal;font-weight:700;border-bottom:1px solid #8a93a3;min-height:1.3em;overflow-wrap:anywhere}
+.te-or{margin:.8em 0 0;font-weight:700}
+.te-as{gap:3em 2.5em;margin-top:3em}
+.te-ct{color:#47536a;border-bottom:2px solid var(--dr);padding-bottom:.3em;margin-bottom:.4em}
+.te-pe{display:flex;justify-content:space-between;gap:1em;margin-top:1em;color:#47536a;font-size:.88em}
 /* nuvem: tela de entrada (login) e aviso de sincronização no topo */
 input[type=email],input[type=password]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
 .login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
@@ -384,6 +415,13 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
   @page ficha{size:A4;margin:12mm 16mm}
   #print .fx{page:ficha;font-size:9.5pt;border:0;border-radius:0;padding:0;aspect-ratio:auto;overflow:visible}
   #print .fx+.fx{break-before:page}
+  #print .fx-simples,#print .fx-termo{font-size:calc(var(--fs)*1pt)}
+  /* a tabela da ficha sai igual à prévia (sem o estilo das tabelas dos relatórios) */
+  #print .fx table{font-size:1em;margin:0}
+  #print .fx th,#print .fx td{border:1px solid #8a93a3;padding:.35em .45em;color:inherit}
+  #print .fx th{background:#0b1f3a;color:#fff;font-size:.85em}
+  #print .fx td.fx-pg{font-size:.85em}
+  #print .fx small{color:#47536a}
 }
 </style>
 </head>
@@ -511,21 +549,26 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
     <div class="seg fi-aba" id="docAba">
       <button type="button" data-ab="folhas" aria-pressed="true">Folhas prontas</button>
       <button type="button" data-ab="fichas" aria-pressed="false">Fichas de pacientes</button>
+      <button type="button" data-ab="termo" aria-pressed="false">Termo de extração</button>
     </div>
     <!-- FICHA DO PACIENTE (prontuário do consultório) -->
     <div class="rec-grid" id="docFichas" hidden>
       <div class="ag-lado">
         <div class="panel" style="display:grid;gap:10px">
           <h2>Preencher à mão</h2>
-          <span class="hint">Imprime a ficha vazia, com a sua logo: uma folha com os dados e a saúde do paciente e outra para os procedimentos e as assinaturas.</span>
+          <span class="hint"><b>Simples</b>: tudo em 1 folha, para atendimentos rápidos. <b>Completa</b>: 2 folhas (ou frente e verso), para tratamentos longos.</span>
           <div class="formactions">
-            <button class="btn" type="button" id="fiBranco">Imprimir ficha em branco</button>
+            <button class="btn" type="button" id="fiBrancoS">Ficha simples em branco</button>
+            <button class="btn" type="button" id="fiBranco">Ficha completa em branco</button>
             <button class="btn ghost" type="button" id="fiBrancoProc">Só a folha de procedimentos</button>
           </div>
         </div>
         <div class="panel" style="display:grid;gap:14px">
           <div class="sechead"><h2 id="fiTitulo">Nova ficha</h2><button class="btn small ghost" type="button" id="fiNova">Limpar e começar outra</button></div>
           <div id="fiConfirma"></div>
+          <div class="field">Modelo da folha<div class="seg" id="fiModelo">
+            <button type="button" data-md="simples" aria-pressed="true">Simples (1 folha)</button>
+            <button type="button" data-md="completa" aria-pressed="false">Completa (2 folhas)</button></div></div>
           <label class="field">Nome do paciente<input type="text" data-f="paciente" id="fiPaciente" list="kPacientes" placeholder="Ex.: Maria da Silva" autocomplete="off"></label>
           <div class="orc-lin">
             <label class="field">Data da ficha<input type="date" data-f="data" id="fiData"></label>
@@ -579,6 +622,44 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
           <h2>Prévia das folhas</h2>
           <div id="fiPrevia"></div>
         </div>
+      </div>
+    </div>
+    <!-- TERMO DE CONSENTIMENTO PARA EXTRAÇÃO -->
+    <div class="rec-grid" id="docTermo" hidden>
+      <div class="ag-lado">
+        <div class="panel" style="display:grid;gap:10px">
+          <h2>Preencher à mão</h2>
+          <span class="hint">Sai em frente e verso, com a sua logo. O paciente assina antes da extração.</span>
+          <div class="formactions"><button class="btn" type="button" id="teBranco">Termo em branco</button></div>
+        </div>
+        <div class="panel" style="display:grid;gap:14px">
+          <div class="sechead"><h2>Preencher aqui</h2><button class="btn small ghost" type="button" id="teLimpar">Limpar</button></div>
+          <label class="field">Puxar os dados de uma ficha salva<select id="teFicha"></select></label>
+          <label class="field">Nome do paciente<input type="text" data-t="paciente" id="tePaciente" list="kPacientes" autocomplete="off"></label>
+          <div class="orc-lin">
+            <label class="field">CPF<input type="text" data-t="cpf" inputmode="numeric" autocomplete="off"></label>
+            <label class="field">Data<input type="date" data-t="data"></label>
+            <label class="field">Responsável legal<input type="text" data-t="responsavel" placeholder="Se for menor de 18" autocomplete="off"></label>
+            <label class="field">CPF do responsável<input type="text" data-t="respCpf" inputmode="numeric" autocomplete="off"></label>
+            <label class="field">Dente(s)<input type="text" data-t="dente" id="teDente" placeholder="Ex.: 38" autocomplete="off"></label>
+            <label class="field">Motivo<input type="text" data-t="motivo" placeholder="Ex.: cárie extensa" autocomplete="off"></label>
+          </div>
+          <div class="field">Tipo de extração<div class="seg" id="teTipo"></div></div>
+          <div class="fi-sau"><h2>Atenção especial neste paciente</h2><div class="fi-sau" id="teCasos"></div>
+            <label class="field">Outro cuidado<input type="text" data-t="outro" autocomplete="off"></label></div>
+          <div class="formactions"><button class="btn primary" type="button" id="teImprimir">Imprimir termo</button></div>
+          <span class="hint">O que você preenche aqui não fica salvo no app. O que vale é o papel assinado: guarde junto com a ficha.</span>
+        </div>
+        <div class="panel" style="display:grid;gap:12px">
+          <div class="sechead"><h2>Texto do termo</h2><button class="btn small ghost" type="button" id="teOriginal">Voltar ao original</button></div>
+          <div id="teVolta"></div>
+          <textarea id="teTexto" rows="18" aria-label="Texto do termo"></textarea>
+          <span class="hint">Linha com <b>#</b> vira título, e linha com <b>-</b> vira item. Vale para todos os termos daqui em diante e salva sozinho quando você sai do campo.</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:8px;align-content:start">
+        <h2>Prévia das folhas</h2>
+        <div id="tePrevia"></div>
       </div>
     </div>
     <div class="rec-grid" id="docFolhas">
@@ -1034,6 +1115,7 @@ const S={
   doc:{sel:null,confirmDel:false,aberto:false},
   // ficha do paciente aberta na tela (f), lista das salvas, e se há mudança ainda não salva (sujo)
   fi:{aba:"folhas",f:null,lista:[],sujo:false,base:null,confirmDel:null,seguir:null,salvando:false},
+  te:{t:null}, // termo de extração aberto na tela (não é salvo)
   // orçamento aberto na tela: id em edição e procedimentos { id: {nome, qtd, valor, regiao} } na ordem em que foram marcados
   o:{editId:null,numero:null,criadoEm:null,itens:{},descTipo:"pct",confirmDel:null},
   // pago = o que entrou na maquininha pela consulta (texto digitado); pagProc/pagoProc = o mesmo para os procedimentos
@@ -2721,7 +2803,7 @@ function abrirDocumentos(){
   // na primeira vez, abre o primeiro documento; depois, mantém o que estava na tela
   if(!S.doc.aberto){S.doc.aberto=true;docEscolhe(S.cfg.documentos[0]?.id||"")}
   else{renderDocLista();renderDocPrevia()}
-  if(S.fi.aba==="fichas")abrirFichas();
+  if(S.fi.aba==="fichas")abrirFichas();else if(S.fi.aba==="termo")abrirTermo();
 }
 $("#docLista").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b)docEscolhe(b.dataset.d)});
 $("#docTexto").addEventListener("input",renderDocPrevia);
@@ -2778,12 +2860,16 @@ const PERGUNTAS=[
   ["habitos","Fuma, bebe ou usa outra substância?","Qual? Frequência?"],
   ["cirurgia","Já fez cirurgia ou teve problema em tratamento de dente?","Qual?"]
 ];
+// as mesmas perguntas, curtas, para a ficha simples de 1 folha
+const CURTAS={tratamento:"Em tratamento médico",remedio:"Toma remédio",alergia:"Alergia (remédio, látex…)",anestesia:"Reação à anestesia",pressao:"Pressão alta ou baixa",coracao:"Coração, marca-passo",sangra:"Sangra muito, anticoagulante",diabetes:"Diabetes",pulmao:"Asma, bronquite",orgaos:"Rins, fígado, estômago, tireoide",infeccao:"Hepatite, HIV, tuberculose",ossos:"Osteoporose, remédio p/ ossos",cancer:"Câncer, quimio, radioterapia",neuro:"Convulsão, desmaio, psiquiátrico",gravida:"Grávida ou amamentando",habitos:"Fuma, bebe, outra substância",cirurgia:"Cirurgia ou problema no dentista"};
 // quais respostas "Sim" sobem para o quadro vermelho de atenção, no alto da folha
 const ALERTAS={alergia:"Alergia",anestesia:"Reação à anestesia",pressao:"Pressão",coracao:"Coração",sangra:"Sangramento/anticoagulante",diabetes:"Diabetes",ossos:"Osteoporose/remédio para os ossos",gravida:"Gestante/lactante"};
 const FI_CAMPOS=["paciente","data","nascimento","cpf","telefone","endereco","emergencia","responsavel","respCpf","queixa","pressao"];
 const copiaDe=o=>JSON.parse(JSON.stringify(o));
-const fichaVazia=()=>({id:null,...Object.fromEntries(FI_CAMPOS.map(k=>[k,""])),data:isoDate(new Date()),saude:{},procedimentos:[]});
-const fiTemConteudo=p=>!!(p.nome.trim()||p.dente.trim()||p.obs.trim()||String(p.valor??"").trim());
+const fichaVazia=()=>({id:null,...Object.fromEntries(FI_CAMPOS.map(k=>[k,""])),data:isoDate(new Date()),modelo:"simples",saude:{},procedimentos:[]}); // modelo: simples (1 folha) ou completa
+const fiTemConteudo=p=>!!(p.nome.trim()||p.dente.trim()||p.obs.trim()||p.anest?.trim()||String(p.valor??"").trim());
+// anestesia, radiografia e orientações de um procedimento, só o que foi preenchido
+const fiExtras=p=>[p.anest?.trim()&&"Anestesia: "+p.anest.trim()+(p.tub?` (${p.tub} tubete${String(p.tub)==="1"?"":"s"})`:""),p.rx&&"Radiografia: "+(p.rx==="sim"?"sim":"não"),p.orient&&"Recebeu as orientações"].filter(Boolean).join(" · ");
 const alertasDe=f=>Object.entries(ALERTAS).filter(([k])=>f.saude[k]?.r==="sim").map(([k,n])=>n+(f.saude[k].d?.trim()?": "+f.saude[k].d.trim():"")).join(" · ");
 
 /* as folhas: f=null sai em branco. Servem para a prévia e para a impressão */
@@ -2828,9 +2914,64 @@ function folhaProcs(f,vazias=0){
     <table><colgroup><col style="width:12%"><col style="width:9%"><col><col style="width:20%"><col style="width:20%"><col style="width:13%"></colgroup>
       <thead><tr><th>Data</th><th>Dente / região</th><th>O que foi feito, materiais e orientações</th><th>Valor e pagamento</th><th>Assinatura do paciente ou responsável</th><th>Assinatura do dentista</th></tr></thead>
       <tbody>${ps.map(p=>{const val=num(p.valor);
-        return `<tr><td>${fiDataBr(p.data)}</td><td>${esc(p.dente)}</td><td><b>${esc(p.nome)}</b>${p.obs.trim()?`<small>${esc(p.obs.trim())}</small>`:""}</td><td class="fx-pg">${Number.isFinite(val)?`<b>${brl(val)}</b>`:"R$"}<br>${p.pag==="pendente"?"A pagar":FORMAS[p.pag]?"Pago: "+FORMAS[p.pag]:PAG_MAO}</td><td></td><td></td></tr>`}).join("")}${FI_LINHA.repeat(vazias)}</tbody></table>
+        return `<tr><td>${fiDataBr(p.data)}</td><td>${esc(p.dente)}</td><td><b>${esc(p.nome)}</b>${p.obs.trim()?`<small>${esc(p.obs.trim())}</small>`:""}${fiExtras(p)?`<small>${esc(fiExtras(p))}</small>`:""}</td><td class="fx-pg">${Number.isFinite(val)?`<b>${brl(val)}</b>`:"R$"}<br>${p.pag==="pendente"?"A pagar":FORMAS[p.pag]?"Pago: "+FORMAS[p.pag]:PAG_MAO}</td><td></td><td></td></tr>`}).join("")}${FI_LINHA.repeat(vazias)}</tbody></table>
     <p class="fx-nt">Ao assinar a linha, o paciente confirma que o procedimento foi feito, que recebeu as orientações e que o valor e o pagamento estão corretos.</p></div>`;
 }
+/* mede uma folha fora da tela, na largura útil do papel (178 mm), com as letras deste aparelho.
+   250 mm de altura cabe no A4 e na folha Carta. As folhas saem já com o tamanho de letra certo (--fs) */
+const FX_MM=96/25.4,FX_LIMITE=250;
+function fxMedir(fn){
+  const c=document.createElement("div");
+  c.style.cssText="position:absolute;left:-9999px;top:0;width:178mm;background:#fff;color:#111;visibility:hidden";
+  document.body.append(c);
+  try{return fn((html,fs)=>{
+    c.innerHTML=html;const el=c.firstElementChild;
+    el.style.cssText=`aspect-ratio:auto;padding:0;border:0;overflow:visible;font-size:${fs}pt`;
+    return {el,mm:el.getBoundingClientRect().height/FX_MM};
+  })}finally{c.remove()}
+}
+/* ficha simples: tudo numa folha só, para atendimentos rápidos. Se houver procedimentos demais,
+   os que não couberem vão para a folha de procedimentos */
+function folhaSimples(f){
+  const v=f||fichaVazia(),D=S.cfg.orcDados||{},ps=v.procedimentos.filter(fiTemConteudo);
+  const linha=p=>{const val=num(p?.valor),b=x=>`<b>${esc(x)}</b>`;
+    return `<tr><td>${p?fiDataBr(p.data):""}</td><td>${p?esc(p.dente):""}</td><td><div class="fs-oq">${p?b(p.nome)+(p.obs.trim()?`<small>${esc(p.obs.trim())}</small>`:""):""}</div>
+      <div class="fs-ex"><span>Anestesia: ${p?.anest?.trim()?b(p.anest.trim()):"______________"}</span><span>Tubetes: ${p?.tub?b(String(p.tub)):"____"}</span><span>Radiografia: ${marca(p?.rx==="nao")} Não ${marca(p?.rx==="sim")} Sim</span><span>${marca(p?.orient)} Recebi as orientações</span></div></td>
+      <td class="fx-pg">${Number.isFinite(val)?b(brl(val)):"R$"}<br>${p?.pag==="pendente"?"A pagar":FORMAS[p?.pag]?"Pago: "+FORMAS[p.pag]:PAG_MAO}</td><td></td></tr>`};
+  const html=(k,vazias,fs)=>`<div class="fx fx-simples" style="--fs:${fs}">${fiTopo("FICHA CLÍNICA DO PACIENTE")}
+    <div class="fx-g">${fiCampo("Nome:",v.paciente,9)}${fiCampo("Data:",f?fiDataBr(v.data):"",3)}
+      ${fiCampo("Nascimento:",fiDataBr(v.nascimento),4)}${fiCampo("CPF:",v.cpf,4)}${fiCampo("Telefone:",v.telefone,4)}
+      ${fiCampo("Endereço:",v.endereco,7)}${fiCampo("Emergência:",v.emergencia,5)}
+      ${fiCampo("Responsável (menor de 18):",v.responsavel,8)}${fiCampo("CPF:",v.respCpf,4)}
+      ${fiCampo("Motivo da consulta:",v.queixa,12)}</div>
+    <div class="fx-al">ATENÇÃO (alergias e cuidados): ${esc(alertasDe(v))}</div>
+    <div class="fx-h">Saúde do paciente (se marcar Sim, escreva qual)</div>
+    <div class="fs-sd">${PERGUNTAS.map(([q])=>{const r=v.saude[q]||{};
+      return `<div><span>${CURTAS[q]}</span><i>${marca(r.r==="nao")} Não ${marca(r.r==="sim")} Sim</i><em>${r.r==="sim"?esc((r.d||"").trim()):""}</em></div>`}).join("")}
+      <div><span>Pressão arterial medida</span><i></i><em>${esc(v.pressao)}</em></div></div>
+    <div class="fx-h">Declaração</div>
+    <p class="fx-dec">${esc(declaracaoFicha())}</p>
+    <p style="margin:.6em 0 0">${esc(D.cidade||"")}${D.cidade?", ":""}${f&&v.data?dataPorExtenso(v.data)+".":"_____ de __________________ de ________."}</p>
+    <div class="fx-as fs-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}${D.cro?" · CRO: "+esc(D.cro):""}</div></div>
+    <div class="fx-h">Procedimentos realizados</div>
+    <table><colgroup><col style="width:11%"><col style="width:9%"><col><col style="width:17.5%"><col style="width:20%"></colgroup>
+      <thead><tr><th>Data</th><th>Dente / região</th><th>O que foi feito e materiais</th><th>Valor e pagamento</th><th>Assinatura do paciente</th></tr></thead>
+      <tbody>${ps.slice(0,k).map(linha).join("")}${linha(null).repeat(vazias)}</tbody></table>
+    <p class="fx-nt">Ao assinar a linha, o paciente confirma que o procedimento foi feito e que o valor e o pagamento estão corretos.</p></div>`;
+  return fxMedir(medir=>{
+    const cabe=(k,n,fs)=>medir(html(k,n,fs),fs).mm<=FX_LIMITE;
+    let k=Math.min(5,ps.length),fs,n,ok=false;
+    for(;;k--){
+      n=k<ps.length?0:Math.max(0,4-k); // pelo menos 4 linhas, para ele completar à mão
+      for(fs=9.5;fs>=8;fs-=.25)if(ok=cabe(k,n,fs))break;
+      if(ok||k<=1)break;
+    }
+    if(!ok)for(fs=7.75;fs>6&&!cabe(k,n,fs);)fs-=.25;
+    if(k===ps.length)while(k+n<6&&cabe(k,n+1,fs))n++;
+    return html(k,n,fs)+(k<ps.length?folhaProcs({...v,procedimentos:ps.slice(k)}):"");
+  });
+}
+
 /* na hora de imprimir: mede as folhas com as letras deste aparelho. 250 mm cabe no A4 e na folha Carta.
    A frente diminui a letra se precisar; a de procedimentos ganha linhas em branco até encher a folha */
 function ajustarFicha(){
@@ -2852,13 +2993,15 @@ function ajustarFicha(){
   }
   p.style.cssText="";
 }
-const imprimirFicha=(f,so)=>imprimir((so?"":folhaFrente(f))+folhaProcs(f),"Ficha_"+(f?f.data:"em_branco")); // o nome do arquivo não leva o nome do paciente
+// modelo: "simples" (1 folha), "completa" (2 folhas) ou "procs" (só a folha de procedimentos)
+const imprimirFicha=(f,modelo)=>imprimir(modelo==="simples"?folhaSimples(f):(modelo==="procs"?"":folhaFrente(f))+folhaProcs(f),"Ficha_"+(f?f.data:"em_branco")); // o nome do arquivo não leva o nome do paciente
 
 /* a tela */
 function fiTotais(){
   const ps=S.fi.f.procedimentos.filter(fiTemConteudo),soma=l=>r2(l.reduce((s,p)=>s+r2(num(p.valor)||0),0));
   $("#fiTotal").textContent=brl(soma(ps));$("#fiPago").textContent=brl(soma(ps.filter(p=>FORMAS[p.pag])));
-  $("#fiPrevia").innerHTML=folhaFrente(S.fi.f)+folhaProcs(S.fi.f,Math.max(0,8-ps.length));
+  $$("#fiModelo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.md===S.fi.f.modelo));
+  $("#fiPrevia").innerHTML=S.fi.f.modelo==="simples"?folhaSimples(S.fi.f):folhaFrente(S.fi.f)+folhaProcs(S.fi.f,Math.max(0,8-ps.length));
 }
 function fiMudou(){S.fi.sujo=true;fiTotais()}
 function fiRenderSaude(){
@@ -2872,14 +3015,19 @@ function fiRenderProcs(){
     <div class="orc-lin"><label class="field">Data<input type="date" data-p="data" value="${esc(p.data)}"></label>
       <label class="field">Dente ou região<input type="text" data-p="dente" value="${esc(p.dente)}" placeholder="Ex.: 36" autocomplete="off"></label></div>
     <label class="field">Procedimento<input type="text" data-p="nome" list="fiTabela" value="${esc(p.nome)}" placeholder="Ex.: Restauração em resina" autocomplete="off"></label>
-    <label class="field">Detalhes (anestesia, materiais, orientações)<textarea data-p="obs" rows="2">${esc(p.obs)}</textarea></label>
+    <label class="field">Detalhes (materiais, orientações)<textarea data-p="obs" rows="2">${esc(p.obs)}</textarea></label>
+    <div class="orc-lin"><label class="field">Anestesia<input type="text" data-p="anest" value="${esc(p.anest||"")}" placeholder="Ex.: Lidocaína 2%" autocomplete="off"></label>
+      <label class="field">Tubetes<input type="number" data-p="tub" min="0" step="0.5" value="${esc(p.tub??"")}"></label>
+      <label class="field">Radiografia<select data-p="rx">${[["","Marcar à mão"],["nao","Não"],["sim","Sim"]].map(([k,n])=>`<option value="${k}"${(p.rx||"")===k?" selected":""}>${n}</option>`).join("")}</select></label></div>
+    <label class="check"><input type="checkbox" data-p="orient"${p.orient?" checked":""}><span>Recebeu as orientações para depois do procedimento</span></label>
     <div class="orc-lin"><label class="field">Valor (R$)<input type="number" data-p="valor" min="0" step="0.01" value="${esc(p.valor)}"></label>
       <label class="field">Pagamento<select data-p="pag">${[["","Marcar à mão"],["pendente","A pagar"],...Object.entries(FORMAS)].map(([k,n])=>`<option value="${k}"${p.pag===k?" selected":""}>${FORMAS[k]?"Pago: ":""}${n}</option>`).join("")}</select></label></div>
     <div><button class="btn small ghost" type="button" data-tira>Tirar este procedimento</button></div></div>`).join("");
 }
 function fiAbrir(f){
   const I=S.fi;
-  I.f=f?{...fichaVazia(),...copiaDe(f)}:fichaVazia();I.base=f?.atualizadoEm||null;I.sujo=false;I.seguir=null;
+  I.f=f?{...fichaVazia(),modelo:"completa",...copiaDe(f)}:fichaVazia(); // ficha salva antes de existir a simples: completa
+  I.base=f?.atualizadoEm||null;I.sujo=false;I.seguir=null;
   $$("#docFichas [data-f]").forEach(el=>el.value=I.f[el.dataset.f]||"");
   $("#fiTitulo").textContent=f?"Ficha de "+f.paciente:"Nova ficha";
   $("#fiConfirma").innerHTML="";
@@ -2916,15 +3064,15 @@ $("#docAba").addEventListener("click",e=>{
   const b=e.target.closest("button[data-ab]");if(!b)return;
   S.fi.aba=b.dataset.ab;
   $$("#docAba button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("#docFichas").hidden=S.fi.aba!=="fichas";$("#docFolhas").hidden=S.fi.aba==="fichas";
-  if(S.fi.aba==="fichas")abrirFichas();
+  $("#docFichas").hidden=S.fi.aba!=="fichas";$("#docFolhas").hidden=S.fi.aba!=="folhas";$("#docTermo").hidden=S.fi.aba!=="termo";
+  if(S.fi.aba==="fichas")abrirFichas();else if(S.fi.aba==="termo")abrirTermo();
 });
 $("#docFichas").addEventListener("input",e=>{
   const el=e.target,f=S.fi.f;
   if(el.dataset.f){f[el.dataset.f]=el.value;fiMudou()}
   else if(el.closest("#fiSaude")){f.saude[el.closest(".fi-q").dataset.k].d=el.value;fiMudou()}
   else if(el.dataset.p){
-    const bloco=el.closest(".fi-pr"),p=f.procedimentos[bloco.dataset.i];p[el.dataset.p]=el.value;
+    const bloco=el.closest(".fi-pr"),p=f.procedimentos[bloco.dataset.i];p[el.dataset.p]=el.type==="checkbox"?el.checked:el.value;
     // escolheu um procedimento da tabela e ainda não há valor: traz o preço
     if(el.dataset.p==="nome"&&!String(p.valor).trim()){
       const t=(S.cfg.procsConsultorio||[]).find(x=>x.nome===el.value);
@@ -2942,7 +3090,7 @@ $("#fiSaude").addEventListener("click",e=>{
 });
 $("#fiNaos").addEventListener("click",()=>{PERGUNTAS.forEach(([k])=>{if(!S.fi.f.saude[k])S.fi.f.saude[k]={r:"nao",d:""}});fiRenderSaude();fiMudou()});
 $("#fiAddProc").addEventListener("click",()=>{
-  S.fi.f.procedimentos.push({id:"fp_"+Date.now().toString(36)+uid(),data:isoDate(new Date()),dente:"",nome:"",obs:"",valor:"",pag:""});
+  S.fi.f.procedimentos.push({id:"fp_"+Date.now().toString(36)+uid(),data:isoDate(new Date()),dente:"",nome:"",obs:"",anest:"",tub:"",rx:"",orient:false,valor:"",pag:""});
   fiRenderProcs();fiMudou();$("#fiProcs .fi-pr:last-child [data-p=dente]").focus();
 });
 $("#fiProcs").addEventListener("click",e=>{
@@ -2951,6 +3099,7 @@ $("#fiProcs").addEventListener("click",e=>{
   const tirar=()=>{S.fi.f.procedimentos=S.fi.f.procedimentos.filter(x=>x!==p);fiRenderProcs();fiMudou()};
   if(fiTemConteudo(p))fiPerguntar(`Tirar <b>${esc(p.nome||"este procedimento")}</b> da ficha?`,"Sim, tirar",tirar);else tirar();
 });
+$("#fiModelo").addEventListener("click",e=>{const b=e.target.closest("button[data-md]");if(b&&S.fi.f.modelo!==b.dataset.md){S.fi.f.modelo=b.dataset.md;fiMudou()}});
 $("#fiNova").addEventListener("click",()=>fiTrocar(null));
 async function fiGravar(depois,forcar){
   const I=S.fi,f=I.f;if(I.salvando)return;
@@ -2979,17 +3128,18 @@ async function fiGravar(depois,forcar){
   depois?.(doc);
 }
 $("#fiSalvar").addEventListener("click",()=>fiGravar());
-$("#fiImprimir").addEventListener("click",()=>fiGravar(d=>imprimirFicha(d)));
-$("#fiSoProc").addEventListener("click",()=>fiGravar(d=>imprimirFicha(d,true)));
-$("#fiBranco").addEventListener("click",()=>imprimirFicha(null));
-$("#fiBrancoProc").addEventListener("click",()=>imprimirFicha(null,true));
+$("#fiImprimir").addEventListener("click",()=>fiGravar(d=>imprimirFicha(d,d.modelo)));
+$("#fiSoProc").addEventListener("click",()=>fiGravar(d=>imprimirFicha(d,"procs")));
+$("#fiBrancoS").addEventListener("click",()=>imprimirFicha(null,"simples"));
+$("#fiBranco").addEventListener("click",()=>imprimirFicha(null,"completa"));
+$("#fiBrancoProc").addEventListener("click",()=>imprimirFicha(null,"procs"));
 function fiRenderLista(){
   const I=S.fi,q=norm($("#fiBusca").value);
   const l=I.lista.filter(f=>!q||norm(f.paciente).includes(q)).sort((a,b)=>a.paciente.localeCompare(b.paciente,"pt-BR"));
   $("#fiLista").innerHTML=l.length?l.map(f=>{const n=f.procedimentos.length,al=alertasDe(f),ult=f.procedimentos[n-1];
     return `<div class="row${I.f?.id===f.id?" editing":""}" data-id="${esc(f.id)}"><div class="who">${esc(f.paciente)}${al?` <span class="badge pend">Atenção</span>`:""}</div><div class="amt num"><small>${n} procedimento${n===1?"":"s"}</small></div>
     <div class="what">${ult?`Último: ${esc(ult.nome)}, em ${brDate(ult.data)}`:`Ficha de ${brDate(f.data)}`}${al?`<br>${esc(al)}`:""}</div>
-    <div class="acts"><button class="btn small ghost" type="button" data-a="abrir">Abrir</button><button class="btn small ghost" type="button" data-a="imp">Imprimir</button><button class="btn small ghost" type="button" data-a="del">Excluir</button></div>
+    <div class="acts"><button class="btn small ghost" type="button" data-a="abrir">Abrir</button><button class="btn small ghost" type="button" data-a="imp">Imprimir</button><button class="btn small ghost" type="button" data-a="termo">Termo de extração</button><button class="btn small ghost" type="button" data-a="del">Excluir</button></div>
     ${I.confirmDel===f.id?`<div class="confirm"><span>Excluir a ficha de <b>${esc(f.paciente)}</b>? O prontuário deve ser guardado por anos, mesmo depois do fim do tratamento.</span><button class="btn small danger" type="button" data-a="sim">Sim, excluir</button><button class="btn small ghost" type="button" data-a="nao">Não</button></div>`:""}</div>`}).join("")
     :`<div class="empty">${q?"Nenhuma ficha encontrada.":"Nenhuma ficha salva ainda."}</div>`;
 }
@@ -2998,7 +3148,8 @@ $("#fiLista").addEventListener("click",async e=>{
   const b=e.target.closest("button[data-a]");if(!b)return;
   const I=S.fi,id=b.closest(".row").dataset.id,f=I.lista.find(x=>x.id===id),a=b.dataset.a;if(!f)return;
   if(a==="abrir")fiTrocar(f);
-  else if(a==="imp")imprimirFicha(f);
+  else if(a==="imp")imprimirFicha(f,f.modelo||"completa");
+  else if(a==="termo"){teDaFicha(f);$('#docAba [data-ab="termo"]').click();$("#docAba").scrollIntoView({block:"start"})}
   else if(a==="del"||a==="nao"){I.confirmDel=a==="del"?id:null;fiRenderLista()}
   else if(a==="sim"){
     try{await apagar("fichas",id)}catch{toast("Não foi possível excluir a ficha");return}
@@ -3008,6 +3159,171 @@ $("#fiLista").addEventListener("click",async e=>{
 });
 $("#fiDecl").addEventListener("input",e=>{S.cfg.fichaDados={...S.cfg.fichaDados,declaracao:e.target.value};fiTotais()});
 $("#fiDecl").addEventListener("change",async()=>{try{await salvarConfig(S.cfg)}catch{toast("Não foi possível salvar a declaração")}});
+
+/* ---------- TERMO DE CONSENTIMENTO PARA EXTRAÇÃO ----------
+   Baseado no Anexo 3 do Manual do Prontuário do CFO. Sai em frente e verso, com assinatura no papel.
+   Os dados do paciente digitados aqui não ficam salvos; só o texto do termo, quando ele muda. */
+const TEXTO_TERMO=`# O que vai ser feito
+A extração é a retirada do dente, ou do que restou dele, com anestesia local. Conforme o caso, pode ser preciso cortar a gengiva, desgastar um pouco de osso, dividir o dente em partes e dar pontos. Se aparecer algo inesperado durante o procedimento, o dentista pode precisar mudar a técnica ou parar, para a minha segurança.
+
+# Benefícios, alternativas e o que pode acontecer se eu não fizer
+- Benefícios: tratar a dor, a infecção ou outro problema causado por este dente e evitar que ele piore.
+- Alternativas: conforme o caso, restauração, tratamento de canal, tratamento da gengiva ou só acompanhar. O dentista me explicou quais servem para mim, com vantagens, desvantagens e custos.
+- Se eu não fizer: a dor, a cárie ou a infecção podem continuar, piorar, atingir os dentes vizinhos ou se espalhar pelo corpo.
+- Espaço que fica: os dentes vizinhos podem se mover. Repor o dente (implante, ponte ou prótese), quando indicado, é outro tratamento, com outro custo.
+
+# O que é comum depois da extração
+Dor, inchaço, manchas roxas na pele, pequeno sangramento, dificuldade para abrir a boca e desconforto para mastigar. Costuma ser pior nos 3 primeiros dias e pode durar até 2 semanas.
+
+# Riscos e complicações possíveis
+A maioria das pessoas se recupera bem. Mesmo assim, e mesmo com o procedimento bem feito, podem acontecer:
+- Sangramento prolongado: durante ou depois da extração, com necessidade de novos pontos ou de outro cuidado.
+- Alveolite: dor forte que aparece quando se perde o coágulo que protege o local. Fumar aumenta esse risco.
+- Infecção: pode precisar de antibiótico, de drenagem e, nos casos graves, de hospital.
+- Dormência ou formigamento: no lábio, no queixo, na gengiva ou na língua, às vezes com mudança no paladar. Na maioria das vezes passa, mas pode levar meses e, raramente, ser permanente. O risco é maior nos sisos de baixo.
+- Comunicação com o seio da face: nos dentes de trás de cima, pode abrir uma passagem entre a boca e o seio maxilar, causar sinusite ou empurrar a raiz para dentro dele. Pode precisar de outra cirurgia.
+- Quebra da raiz: um pedaço pequeno pode ficar no osso, quando tirá-lo for mais arriscado do que deixá-lo. Nesse caso, serei avisado.
+- Danos ao redor: em dentes, restaurações, coroas ou próteses vizinhas, e machucados no lábio, na bochecha ou na gengiva.
+- Fratura do osso: ao redor do dente e, muito raramente, da mandíbula.
+- Dor na articulação da boca (ATM): por ficar com a boca aberta, com estalos ou cansaço ao mastigar.
+- Cicatrização lenta ou osso exposto: principalmente em quem usa ou usou remédio para os ossos ou fez radioterapia na cabeça ou no pescoço.
+- Reação à anestesia ou aos remédios: tontura, palpitação, alergia e, muito raramente, reação grave.
+- Engolir ou aspirar um fragmento, ou quebra de instrumento: raro, pode precisar de exames ou de atendimento em hospital.
+Se algo assim acontecer, posso precisar de remédios, exames, outro procedimento ou encaminhamento a um especialista ou a um hospital.
+
+# Por que o pós-cirúrgico é tão importante
+A recuperação também depende de mim. O coágulo que se forma no local protege a ferida, e não seguir as orientações aumenta o risco de sangramento, alveolite e infecção. Por isso, eu me comprometo a:
+- Seguir as orientações que recebi e tomar os remédios nas doses e nos horários da receita.
+- Não fumar (nem cigarro eletrônico) e não beber álcool pelo tempo que o dentista orientar.
+- Não cuspir nem fazer bochecho com força e não cutucar o local.
+- Fazer repouso, evitar esforço físico e comer alimentos frios e macios no começo.
+- Manter a boca limpa, do jeito que me foi ensinado.
+- Voltar na data marcada, para revisão e retirada dos pontos, mesmo que eu não sinta nada.
+
+# Quando devo procurar ajuda
+- Avisar o dentista no mesmo dia: sangramento que não para depois de morder uma gaze com firmeza por 30 minutos; dor ou inchaço que pioram depois do 3º dia; febre, pus ou gosto ruim na boca; dormência que continua no dia seguinte.
+- Ir direto ao hospital ou ligar para o SAMU (192): falta de ar, dificuldade para engolir, inchaço que desce para o pescoço ou fecha o olho, ou sangramento intenso.
+
+# Minha declaração
+Li este termo, ou ele foi lido para mim, e entendi. Falei a verdade sobre a minha saúde, alergias, remédios e gravidez. Pude fazer perguntas, e as minhas dúvidas foram respondidas. Sei que o dentista vai agir com cuidado e técnica, mas que não é possível garantir o resultado, porque ele depende também do meu organismo e dos meus cuidados. Sei que posso desistir antes do procedimento, e que assinar este termo não tira nenhum direito meu. De forma livre, autorizo a extração descrita acima.`;
+const textoTermo=()=>S.cfg.fichaDados?.termo??TEXTO_TERMO;
+const TE_TIPOS=[["simples","Simples"],["cirurgica","Com cirurgia (corte e pontos)"],["siso","Siso"],["raiz","Resto de raiz"]];
+// cuidados que aumentam o risco naquele paciente: [chave, texto da folha]
+const TE_CASOS=[
+  ["sup","Dente perto do <b>seio maxilar</b> (de trás, em cima): maior risco de comunicação com o seio da face"],
+  ["inf","Dente perto do <b>nervo</b> (de trás, embaixo): maior risco de dormência"],
+  ["sangra","<b>Anticoagulante</b> ou problema de sangramento: maior risco de sangrar"],
+  ["ossos","<b>Remédio para os ossos</b> ou radioterapia na cabeça ou no pescoço: maior risco de o osso não cicatrizar"],
+  ["cicat","<b>Diabetes, fumo</b> ou defesa baixa: maior risco de infecção e de cicatrização lenta"]
+];
+const TE_CAMPOS=["paciente","cpf","responsavel","respCpf","dente","motivo","outro","data"];
+const termoVazio=()=>({...Object.fromEntries(TE_CAMPOS.map(k=>[k,""])),data:isoDate(new Date()),tipo:"",casos:{}});
+
+// o texto vira uma lista de blocos: "#" é título, "- " é item (a parte antes dos dois-pontos sai em negrito)
+function teBlocos(texto){
+  return String(texto||"").split("\n").map(l=>l.trim()).filter(Boolean).map(t=>{
+    if(t.startsWith("#"))return `<div class="fx-h" data-b>${esc(t.replace(/^#+\s*/,""))}</div>`;
+    if(!/^[-•]\s/.test(t))return `<p class="te-p" data-b>${esc(t)}</p>`;
+    const s=t.replace(/^[-•]\s*/,""),m=s.match(/^([^:.;]{3,70}:)(\s.*)$/);
+    return `<p class="te-p te-i" data-b>${m?`<b>${esc(m[1])}</b>${esc(m[2])}`:esc(s)}</p>`;
+  });
+}
+/* monta as folhas já medidas: t=null sai em branco. Diminui a letra até caber em frente e verso */
+function folhasTermo(t){
+  const v=t||termoVazio(),D=S.cfg.orcDados||{};
+  const topo=`${fiTopo("TERMO DE CONSENTIMENTO<br>PARA EXTRAÇÃO DE DENTE")}
+    <div class="fx-g">${fiCampo("Paciente:",v.paciente,8)}${fiCampo("CPF:",v.cpf,4)}
+      ${fiCampo("Responsável legal (menor de 18):",v.responsavel,8)}${fiCampo("CPF:",v.respCpf,4)}
+      ${fiCampo("Dente(s):",v.dente,4)}${fiCampo("Motivo da extração:",v.motivo,8)}</div>
+    <p class="te-tp"><b>Tipo:</b> ${TE_TIPOS.map(([k,n])=>`<span>${marca(v.tipo===k)} ${n}</span>`).join("")}</p>
+    <div class="te-cs"><b>No meu caso, o dentista me explicou com atenção especial:</b>
+      ${TE_CASOS.map(([k,n])=>`<div>${marca(v.casos[k])}<span>${n}</span></div>`).join("")}
+      <div>${marca(v.outro.trim())}<span class="te-ou">Outro: <i>${esc(v.outro)}</i></span></div></div>`;
+  const fim=`<div data-b><p class="te-or">${marca()} Recebi, por escrito, as orientações para depois da extração.</p>
+    <p style="margin:.6em 0 0">${esc(D.cidade||"")}${D.cidade?", ":""}${t&&v.data?dataPorExtenso(v.data)+".":"_____ de __________________ de ________."}</p>
+    <div class="fx-as te-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}${D.cro?"<br>CRO: "+esc(D.cro):""}</div>
+      <div>Testemunha 1 (opcional) · nome e CPF</div><div>Testemunha 2 (opcional) · nome e CPF</div></div></div>`;
+  const blocos=[...teBlocos(textoTermo()),fim];
+  const pag=(bs,n,tot,fs)=>`<div class="fx fx-termo" style="--fs:${fs}">${n===1?topo:`<div class="te-ct"><b>Termo de consentimento para extração</b> · continuação</div>`}
+    ${bs.join("")}<div class="te-pe"><span>Página ${n} de ${tot}</span><span>${t&&v.paciente?"Paciente: "+esc(v.paciente):""}</span><span>Rubrica do paciente: ______________</span></div></div>`;
+  return fxMedir(medir=>{
+    let ps,fs;
+    for(fs=10;;fs-=.25){
+      ps=[];let resto=blocos;
+      while(resto.length&&ps.length<12){
+        const {el,mm}=medir(pag(resto,ps.length+1,9,fs),fs);let n=resto.length;
+        if(mm>FX_LIMITE){
+          const topoY=el.getBoundingClientRect().top,pe=el.querySelector(".te-pe").getBoundingClientRect().height/FX_MM+2;
+          n=[...el.querySelectorAll("[data-b]")].filter(b=>(b.getBoundingClientRect().bottom-topoY)/FX_MM+pe<=FX_LIMITE).length;
+          while(n>1&&resto[n-1].startsWith('<div class="fx-h"'))n--; // título não fica sozinho no fim da folha
+          n=Math.max(1,n);
+        }
+        ps.push(resto.slice(0,n));resto=resto.slice(n);
+      }
+      if(ps.length<=2||fs<=8.25)break; // texto muito comprido: letra de 8,25 e quantas folhas precisar
+    }
+    return ps.map((b,i)=>pag(b,i+1,ps.length,fs)).join("");
+  });
+}
+
+/* a tela */
+function teRender(){$("#tePrevia").innerHTML=folhasTermo(S.te.t)}
+function teMostrar(){
+  const t=S.te.t;
+  $$("#docTermo [data-t]").forEach(el=>el.value=t[el.dataset.t]||"");
+  $("#teTipo").innerHTML=TE_TIPOS.map(([k,n])=>`<button type="button" data-tp="${k}" aria-pressed="${t.tipo===k}">${n}</button>`).join("");
+  $("#teCasos").innerHTML=TE_CASOS.map(([k,n])=>`<label class="check"><input type="checkbox" data-cs="${k}"${t.casos[k]?" checked":""}><span>${n}</span></label>`).join("");
+  teRender();
+}
+async function abrirTermo(){
+  if(!S.te.t)S.te.t=termoVazio();
+  $("#teTexto").value=textoTermo();$("#teVolta").innerHTML="";
+  if(S.db)try{S.fi.lista=await listarTodos("fichas")}catch{}
+  $("#teFicha").innerHTML=`<option value="">Escolher…</option>`+[...S.fi.lista].sort((a,b)=>a.paciente.localeCompare(b.paciente,"pt-BR")).map(f=>`<option value="${esc(f.id)}">${esc(f.paciente)}</option>`).join("");
+  teMostrar();
+}
+// puxa da ficha os dados do paciente e os cuidados que ele respondeu "Sim"
+function teDaFicha(f){
+  const t=termoVazio(),sim=k=>f.saude?.[k]?.r==="sim";
+  ["paciente","cpf","responsavel","respCpf"].forEach(k=>t[k]=f[k]||"");
+  t.casos={sangra:sim("sangra"),ossos:sim("ossos"),cicat:sim("diabetes")};
+  S.te.t=t;
+}
+$("#teFicha").addEventListener("change",e=>{
+  const f=S.fi.lista.find(x=>x.id===e.target.value);if(!f)return;
+  teDaFicha(f);teMostrar();
+});
+$("#docTermo").addEventListener("input",e=>{
+  const el=e.target,t=S.te.t;
+  if(el.dataset.t)t[el.dataset.t]=el.value;
+  else if(el.dataset.cs)t.casos[el.dataset.cs]=el.checked;
+  else if(el.id==="teTexto")S.cfg.fichaDados={...S.cfg.fichaDados,termo:el.value};
+  else return;
+  teRender();
+});
+$("#teTipo").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-tp]");if(!b)return;
+  S.te.t.tipo=S.te.t.tipo===b.dataset.tp?"":b.dataset.tp;teMostrar();
+});
+$("#teTexto").addEventListener("change",async()=>{try{await salvarConfig(S.cfg)}catch{toast("Não foi possível salvar o texto do termo")}});
+$("#teOriginal").addEventListener("click",()=>{
+  $("#teVolta").innerHTML=`<div class="confirm"><span>Trocar o texto atual pelo original? As suas mudanças no texto serão perdidas.</span><button class="btn small danger" type="button" data-tv="sim">Sim, trocar</button><button class="btn small ghost" type="button" data-tv="nao">Não</button></div>`;
+});
+$("#teVolta").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-tv]");if(!b)return;
+  $("#teVolta").innerHTML="";if(b.dataset.tv!=="sim")return;
+  const d={...S.cfg.fichaDados};delete d.termo;S.cfg.fichaDados=d;
+  $("#teTexto").value=textoTermo();teRender();
+  try{await salvarConfig(S.cfg)}catch{toast("Não foi possível salvar o texto do termo")}
+});
+$("#teLimpar").addEventListener("click",()=>{S.te.t=termoVazio();$("#teFicha").value="";teMostrar()});
+$("#teBranco").addEventListener("click",()=>imprimir(folhasTermo(null),"Termo_extracao_em_branco"));
+$("#teImprimir").addEventListener("click",()=>{
+  const t=S.te.t;
+  if(!t.paciente.trim()){toast("Escreva o nome do paciente");$("#tePaciente").focus();return}
+  if(!t.dente.trim()){toast("Escreva qual dente vai ser extraído");$("#teDente").focus();return}
+  imprimir(folhasTermo(t),"Termo_extracao_"+(t.data||isoDate(new Date()))); // sem o nome do paciente no arquivo
+});
 
 /* ---------- NUVEM (Supabase): celular e computador com os mesmos dados ----------
    Numa analogia: cada aparelho tem o seu "caderno" (o banco do navegador) e a nuvem é o "cofre".
