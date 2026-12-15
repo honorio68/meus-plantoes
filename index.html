@@ -558,7 +558,6 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
         <div class="panel" style="display:grid;gap:10px">
           <h2>Preencher à mão</h2>
           <span class="hint"><b>Simples</b>: tudo em 1 folha, para atendimentos rápidos. <b>Completa</b>: 2 folhas (ou frente e verso), para tratamentos longos.</span>
-          <label class="field">Seu CRO (sai em todas as folhas)<input type="text" id="fiCro" placeholder="Ex.: GO 12345" autocomplete="off"></label>
           <div class="formactions">
             <button class="btn" type="button" id="fiBrancoS">Ficha simples em branco</button>
             <button class="btn" type="button" id="fiBranco">Ficha completa em branco</button>
@@ -578,7 +577,6 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
             <label class="field">CPF<input type="text" data-f="cpf" inputmode="numeric" autocomplete="off"></label>
             <label class="field">Telefone<input type="text" data-f="telefone" inputmode="tel" autocomplete="off"></label>
           </div>
-          <label class="field">Endereço<input type="text" data-f="endereco" autocomplete="off"></label>
           <label class="field">Contato de emergência (nome e telefone)<input type="text" data-f="emergencia" autocomplete="off"></label>
           <div class="orc-lin">
             <label class="field">Responsável legal<input type="text" data-f="responsavel" placeholder="Se for menor de 18" autocomplete="off"></label>
@@ -611,7 +609,7 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
         <div class="panel" style="display:grid;gap:12px">
           <h2>Declaração que o paciente assina</h2>
           <textarea id="fiDecl" rows="10" aria-label="Texto da declaração"></textarea>
-          <span class="hint">Vale para todas as fichas impressas daqui em diante. Salva sozinho quando você sai do campo. Seu nome, CRO, telefone e endereço vêm da aba Orçamentos.</span>
+          <span class="hint">Vale para todas as fichas impressas daqui em diante. Salva sozinho quando você sai do campo. Seu nome e telefone vêm da aba Orçamentos. O CRO sai sozinho.</span>
         </div>
       </div>
       <div class="ag-lado">
@@ -632,7 +630,6 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
         <div class="panel" style="display:grid;gap:10px">
           <h2>Preencher à mão</h2>
           <span class="hint">Sai em frente e verso, com a sua logo. O paciente assina antes da extração.</span>
-          <label class="field">Seu CRO (sai em todas as folhas)<input type="text" id="teCro" placeholder="Ex.: GO 12345" autocomplete="off"></label>
           <div class="formactions"><button class="btn" type="button" id="teBranco">Termo em branco</button></div>
         </div>
         <div class="panel" style="display:grid;gap:14px">
@@ -1170,6 +1167,7 @@ async function completarCfg(){
   if(S.cfg.docDados.rodape.startsWith("Av. Mutirão, nº 2827")){S.cfg.docDados.rodape=S.cfg.receita.rodape||"";mudou=true}
   if(mudou&&S.db)await salvarConfig(S.cfg);
 }
+const MEU_CRO="23.840"; // sai embaixo do nome em toda folha, sem precisar digitar
 // texto da folha de orientações que o PS entrega (copiado do papel, com a digitação corrigida)
 const TEXTO_POS_CIRURGIA=`# Recomendações pós-cirúrgicas
 # Primeiras 24 horas (1º dia):
@@ -2403,7 +2401,7 @@ function folhaReceita(via){
       <div class="rx-tit">Receituário de controle especial</div>
     </div>
     <div>
-      <div class="rx-b"><b>Identificação do emitente:</b><br>Nome: ${esc(R.nome)}<br>CRO: ${esc(R.cro)}</div>
+      <div class="rx-b"><b>Identificação do emitente:</b><br>Nome: ${esc(R.nome)}<br>CRO: ${esc(R.cro||MEU_CRO)}</div>
       <div class="rx-pac">Paciente: ${esc(pac)}</div>
     </div>
     <div><b>Prescrição:</b>
@@ -2441,7 +2439,7 @@ function renderRecItens(){
 function abrirReceitas(){
   const R=S.cfg.receita||{};
   if(!$("#recData").value)$("#recData").value=isoDate(new Date());
-  $("#recNome").value=R.nome||"";$("#recCro").value=R.cro||"";$("#recCidade").value=R.cidade||"";$("#recRodape").value=R.rodape||"";
+  $("#recNome").value=R.nome||"";$("#recCro").value=R.cro||MEU_CRO;$("#recCidade").value=R.cidade||"";$("#recRodape").value=R.rodape||"";
   renderRecModelos();renderRecItens();renderRecPrevia();
 }
 function recEscolhe(id){
@@ -2563,7 +2561,7 @@ function calcOrc(){
 // a folha do orçamento: a mesma na prévia e na impressão
 function folhaOrcamento(o,numero){
   const D=S.cfg.orcDados,fim=o.validadeDias>0&&o.data?brDate(dataMaisDias(o.data,o.validadeDias)):"";
-  const rodape=[D.nome,D.cro&&("CRO: "+D.cro),D.telefone&&("Tel.: "+D.telefone),D.endereco].filter(Boolean).map(esc).join(" · ");
+  const rodape=[D.nome,"CRO: "+(D.cro||MEU_CRO),D.telefone&&("Tel.: "+D.telefone),D.endereco].filter(Boolean).map(esc).join(" · ");
   const descLbl=o.desconto>0?(o.descTipo==="pct"?String(o.descEntrada).replace(".",",")+"% de desconto":"Desconto de "+brl(o.desconto)):"";
   const blocos=[];
   if(o.desconto>0)blocos.push(`<div><span>À vista</span><b>${brl(o.avista)}</b><small>${esc(descLbl)}</small></div>`);
@@ -2582,7 +2580,7 @@ function folhaOrcamento(o,numero){
     ${o.condicoes?`<div class="ox-cond">${esc(o.condicoes)}</div>`:""}
     <div class="ox-fim">
       <p class="ox-loc">${esc(D.cidade)}${D.cidade&&o.data?", ":""}${o.data?dataPorExtenso(o.data)+".":""}</p>
-      <div class="ox-ass"><div>Paciente ou responsável</div><div>${esc(D.nome)}${D.cro?"<br>CRO: "+esc(D.cro):""}</div></div>
+      <div class="ox-ass"><div>Paciente ou responsável</div><div>${esc(D.nome)}<br>CRO: ${esc(D.cro||MEU_CRO)}</div></div>
       <div class="ox-rod">${rodape}</div>
     </div>
   </div>`;
@@ -2663,7 +2661,7 @@ function preencherOrc(o){
 }
 function abrirOrcamentos(){
   const D=S.cfg.orcDados;
-  $("#orcDNome").value=D.nome||"";$("#orcDCro").value=D.cro||"";$("#orcDTel").value=D.telefone||"";$("#orcDEnd").value=D.endereco||"";$("#orcDCidade").value=D.cidade||"";$("#orcDCond").value=D.condicoes||"";
+  $("#orcDNome").value=D.nome||"";$("#orcDCro").value=D.cro||MEU_CRO;$("#orcDTel").value=D.telefone||"";$("#orcDEnd").value=D.endereco||"";$("#orcDCidade").value=D.cidade||"";$("#orcDCond").value=D.condicoes||"";
   if(!$("#orcData").value)preencherOrc(null);
   else{renderOrcProcs();renderOrcTotais();renderOrcLista()}
 }
@@ -2780,7 +2778,7 @@ function folhaDocumento(texto){
   const prof=nome?(/^dra?\.?\s/i.test(nome)?nome:"Dr. "+nome):"";
   return `<div class="dx">
     <div class="dx-top">${CRUZ_PS}<div class="dx-marca">Pronto Socorro<br>em Odontologia</div>
-      ${prof||R.cro?`<div class="dx-prof">${esc(prof)}${R.cro?`<br>CRO - ${esc(R.cro)}`:""}</div>`:""}</div>
+      <div class="dx-prof">${esc(prof)}<br>CRO - ${esc(R.cro||MEU_CRO)}</div></div>
     <div class="dx-corpo">${textoDocHtml(texto)}</div>
     <div class="dx-rod">${esc(S.cfg.docDados?.rodape||"")}</div>
   </div>`;
@@ -2878,13 +2876,10 @@ const alertasDe=f=>Object.entries(ALERTAS).filter(([k])=>f.saude[k]?.r==="sim").
 /* as folhas: f=null sai em branco. Servem para a prévia e para a impressão */
 const marca=v=>`<u class="${v?"x":""}"></u>`; // quadradinho de marcar, desenhado para sair igual em qualquer aparelho
 const PAG_MAO=`${marca()} Pix &nbsp;${marca()} Dinheiro<br>${marca()} Débito &nbsp;${marca()} Crédito`;
-// CRO das folhas: o dos Orçamentos ou, se estiver vazio, o das Receitas. Sem nenhum, sai uma linha para escrever à mão
-const croFolha=()=>(S.cfg.orcDados?.cro||S.cfg.receita?.cro||"").trim();
-const croTexto=()=>"CRO: "+(esc(croFolha())||"______________");
 function fiTopo(titulo){
   const D=S.cfg.orcDados||{};
   return `<div class="fx-top">${LOGO_SVG}<div class="fx-tit"><div>${titulo}</div>
-    <p><b>${esc(D.nome||"")}</b></p><p><b>${croTexto()}</b></p>${D.telefone||D.endereco?`<p>${[D.telefone&&"Tel.: "+D.telefone,D.endereco].filter(Boolean).map(esc).join(" · ")}</p>`:""}</div></div>`;
+    <p><b>${esc(D.nome||"")}</b></p><p><b>CRO: ${MEU_CRO}</b></p>${D.telefone?`<p>Tel.: ${esc(D.telefone)}</p>`:""}</div></div>`;
 }
 const fiCampo=(rot,val,col)=>`<div class="fx-c" style="grid-column:span ${col}"><b>${rot}</b><span>${esc(val||"")}</span></div>`;
 const fiDataBr=s=>s?brDate(s):"";
@@ -2893,7 +2888,6 @@ function folhaFrente(f){
   return `<div class="fx fx-frente">${fiTopo("FICHA CLÍNICA DO PACIENTE")}
     <div class="fx-g">${fiCampo("Nome:",v.paciente,9)}${fiCampo("Data:",f?fiDataBr(v.data):"",3)}
       ${fiCampo("Nascimento:",fiDataBr(v.nascimento),4)}${fiCampo("CPF:",v.cpf,4)}${fiCampo("Telefone:",v.telefone,4)}
-      ${fiCampo("Endereço:",v.endereco,12)}
       ${fiCampo("Contato de emergência:",v.emergencia,12)}
       ${fiCampo("Responsável legal (menor de 18):",v.responsavel,8)}${fiCampo("CPF:",v.respCpf,4)}
       ${fiCampo("Motivo da consulta:",v.queixa,12)}</div>
@@ -2905,7 +2899,7 @@ function folhaFrente(f){
     <div class="fx-h">Declaração</div>
     <p class="fx-dec">${esc(declaracaoFicha())}</p>
     <p style="margin:.9em 0 0">${esc(D.cidade||"")}${D.cidade?", ":""}${f&&v.data?dataPorExtenso(v.data)+".":"_____ de __________________ de ________."}</p>
-    <div class="fx-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}<br>${croTexto()}</div></div></div>`;
+    <div class="fx-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}<br>CRO: ${MEU_CRO}</div></div></div>`;
 }
 const FI_LINHA=`<tr><td></td><td></td><td></td><td class="fx-pg">R$<br>${PAG_MAO}</td><td></td><td></td></tr>`;
 const FI_DENTES=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28,48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
@@ -2947,7 +2941,7 @@ function folhaSimples(f){
   const html=(k,vazias,fs)=>`<div class="fx fx-simples" style="--fs:${fs}">${fiTopo("FICHA CLÍNICA DO PACIENTE")}
     <div class="fx-g">${fiCampo("Nome:",v.paciente,9)}${fiCampo("Data:",f?fiDataBr(v.data):"",3)}
       ${fiCampo("Nascimento:",fiDataBr(v.nascimento),4)}${fiCampo("CPF:",v.cpf,4)}${fiCampo("Telefone:",v.telefone,4)}
-      ${fiCampo("Endereço:",v.endereco,7)}${fiCampo("Emergência:",v.emergencia,5)}
+      ${fiCampo("Contato de emergência:",v.emergencia,12)}
       ${fiCampo("Responsável (menor de 18):",v.responsavel,8)}${fiCampo("CPF:",v.respCpf,4)}
       ${fiCampo("Motivo da consulta:",v.queixa,12)}</div>
     <div class="fx-al">ATENÇÃO (alergias e cuidados): ${esc(alertasDe(v))}</div>
@@ -2958,10 +2952,10 @@ function folhaSimples(f){
     <div class="fx-h">Declaração</div>
     <p class="fx-dec">${esc(declaracaoFicha())}</p>
     <p style="margin:.6em 0 0">${esc(D.cidade||"")}${D.cidade?", ":""}${f&&v.data?dataPorExtenso(v.data)+".":"_____ de __________________ de ________."}</p>
-    <div class="fx-as fs-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}<br>${croTexto()}</div></div>
+    <div class="fx-as fs-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}<br>CRO: ${MEU_CRO}</div></div>
     <div class="fx-h">Procedimentos realizados</div>
     <table><colgroup><col style="width:11%"><col style="width:9%"><col><col style="width:17.5%"><col style="width:20%"></colgroup>
-      <thead><tr><th>Data</th><th>Dente / região</th><th>O que foi feito (ex.: exodontia do dente 28, siso)</th><th>Valor e pagamento</th><th>Assinatura do paciente</th></tr></thead>
+      <thead><tr><th>Data</th><th>Dente / região</th><th>O que foi feito</th><th>Valor e pagamento</th><th>Assinatura do paciente</th></tr></thead>
       <tbody>${ps.slice(0,k).map(linha).join("")}${linha(null).repeat(vazias)}</tbody></table>
     <p class="fx-nt">Ao assinar a linha, o paciente confirma que o procedimento foi feito e que o valor e o pagamento estão corretos.</p></div>`;
   return fxMedir(medir=>{
@@ -3062,7 +3056,7 @@ async function fiRecarregar(){
   fiRenderLista();
 }
 async function abrirFichas(){
-  $("#fiDecl").value=declaracaoFicha();$("#fiCro").value=croFolha();
+  $("#fiDecl").value=declaracaoFicha();
   if(!S.fi.f)fiAbrir(null);else{fiRenderProcs();fiTotais()}
   await fiRecarregar();
 }
@@ -3163,11 +3157,6 @@ $("#fiLista").addEventListener("click",async e=>{
     if(I.f?.id===id)fiAbrir(null);else fiRenderLista();
   }
 });
-// o CRO digitado aqui é o mesmo da aba Orçamentos
-["#fiCro","#teCro"].forEach(sel=>{
-  $(sel).addEventListener("input",e=>{S.cfg.orcDados={...S.cfg.orcDados,cro:e.target.value};sel==="#fiCro"?fiTotais():teRender()});
-  $(sel).addEventListener("change",async()=>{try{await salvarConfig(S.cfg);toast("CRO salvo")}catch{toast("Não foi possível salvar o CRO")}});
-});
 $("#fiDecl").addEventListener("input",e=>{S.cfg.fichaDados={...S.cfg.fichaDados,declaracao:e.target.value};fiTotais()});
 $("#fiDecl").addEventListener("change",async()=>{try{await salvarConfig(S.cfg)}catch{toast("Não foi possível salvar a declaração")}});
 
@@ -3252,7 +3241,7 @@ function folhasTermo(t){
       <div>${marca(v.outro.trim())}<span class="te-ou">Outro: <i>${esc(v.outro)}</i></span></div></div>`;
   const fim=`<div data-b><p class="te-or">${marca()} Recebi, por escrito, as orientações para depois da extração.</p>
     <p style="margin:.6em 0 0">${esc(D.cidade||"")}${D.cidade?", ":""}${t&&v.data?dataPorExtenso(v.data)+".":"_____ de __________________ de ________."}</p>
-    <div class="fx-as te-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}<br>${croTexto()}</div></div></div>`;
+    <div class="fx-as te-as"><div>Paciente ou responsável legal</div><div>${esc(D.nome||"Cirurgião-dentista")}<br>CRO: ${MEU_CRO}</div></div></div>`;
   const blocos=[...teBlocos(textoTermo()),fim];
   const pag=(bs,n,tot,fs)=>`<div class="fx fx-termo" style="--fs:${fs}">${n===1?topo:`<div class="te-ct"><b>Termo de consentimento para extração</b> · continuação</div>`}
     ${bs.join("")}<div class="te-pe"><span>Página ${n} de ${tot}</span><span>${t&&v.paciente?"Paciente: "+esc(v.paciente):""}</span><span>Rubrica do paciente: ______________</span></div></div>`;
@@ -3287,7 +3276,7 @@ function teMostrar(){
 }
 async function abrirTermo(){
   if(!S.te.t)S.te.t=termoVazio();
-  $("#teTexto").value=textoTermo();$("#teVolta").innerHTML="";$("#teCro").value=croFolha();
+  $("#teTexto").value=textoTermo();$("#teVolta").innerHTML="";
   if(S.db)try{S.fi.lista=await listarTodos("fichas")}catch{}
   $("#teFicha").innerHTML=`<option value="">Escolher…</option>`+[...S.fi.lista].sort((a,b)=>a.paciente.localeCompare(b.paciente,"pt-BR")).map(f=>`<option value="${esc(f.id)}">${esc(f.paciente)}</option>`).join("");
   teMostrar();
