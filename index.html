@@ -258,6 +258,7 @@ tr.click:hover td{background:var(--surface-2)}
 .dx-rod{border-top:2.5px solid #222;margin-top:.8em;padding-top:.45em;text-align:center;color:var(--vm);font-family:Arial,Helvetica,sans-serif;font-size:1.05em;line-height:1.3;white-space:pre-wrap}
 /* ficha do paciente (prontuário): folha A4 com a logo, no mesmo azul-marinho e dourado do orçamento */
 #fiPrevia,#tePrevia{container-type:inline-size;display:grid;gap:12px}
+#docPrevia{display:grid;gap:12px}
 .fi-aba{margin-bottom:16px}
 .fi-sau{display:grid;gap:8px}
 .fi-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px}
@@ -331,6 +332,15 @@ tr.click:hover td{background:var(--surface-2)}
 .te-or{margin:.8em 0 0;font-weight:700}
 .te-as{margin-top:3.6em}
 .te-ct{color:#47536a;border-bottom:2px solid var(--dr);padding-bottom:.3em;margin-bottom:.4em}
+/* folhas com a logo (guia nutricional): quadros de dois em dois */
+.gu-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em;margin:.5em 0}
+.gu-q{border:1px solid #cfd6e0;border-top:.22em solid var(--dr);border-radius:.4em;padding:.45em .7em .5em;background:#fbfaf6}
+.gu-q:only-child{grid-column:1/-1}
+.gu-t{display:flex;justify-content:space-between;align-items:baseline;gap:.3em .8em;flex-wrap:wrap;margin-bottom:.2em}
+.gu-t b{color:var(--nv);font-size:1.08em}
+.gu-t span{color:#7a5c14;font-size:.85em;font-weight:700}
+.gu-q .te-p{text-align:left}
+.te-p>b{color:var(--nv)}
 .te-pe{display:flex;justify-content:space-between;gap:1em;margin-top:1em;color:#47536a;font-size:.88em}
 /* nuvem: tela de entrada (login) e aviso de sincronização no topo */
 input[type=email],input[type=password]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
@@ -670,9 +680,13 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
           <label class="field">Nome do documento
             <input type="text" id="docNome" placeholder="Ex.: Orientações pós-cirúrgicas" autocomplete="off">
           </label>
+          <div class="field">Cabeçalho da folha<div class="seg" id="docModelo">
+            <button type="button" data-dm="ps" aria-pressed="true">Pronto-socorro</button>
+            <button type="button" data-dm="logo" aria-pressed="false">Minha logo</button></div></div>
           <label class="field">Texto da folha
             <textarea id="docTexto" rows="22" spellcheck="true"></textarea>
-            <span class="hint">Comece a linha com <b>#</b> para ela virar um título vermelho. Linha em branco dá um espaço.</span>
+            <span class="hint">Comece a linha com <b>#</b> para ela virar um título. Linha em branco dá um espaço.</span>
+            <span class="hint" id="docDicaLogo" hidden>Com a sua logo, também dá para usar <b>##</b> para um quadro (o que vem depois de <b>|</b> vira etiqueta), <b>-</b> para item e <b>---</b> para começar outra folha.</span>
           </label>
           <span class="hint">Mudou algo só para hoje? É só imprimir: o documento salvo só muda se você clicar em "Salvar".</span>
           <div class="formactions">
@@ -682,7 +696,7 @@ input[type=email],input[type=password]{background:var(--surface);border:1px soli
           </div>
           <div id="docConfirma"></div>
         </div>
-        <div class="panel" style="display:grid;gap:12px">
+        <div class="panel" id="docRodapePs">
           <h2>Rodapé da folha</h2>
           <label class="field">Endereço e contato do PS<textarea id="docRodape" rows="3"></textarea></label>
           <span class="hint">Seu nome e CRO vêm da aba Receitas. Salva sozinho quando você sai do campo.</span>
@@ -1112,7 +1126,7 @@ const S={
   ag:{mes:isoDate(new Date()).slice(0,7),fichas:{},qtd:{},sel:null,confirmDel:false,proximos:[],token:0},
   // receita aberta na tela: modelo escolhido e medicações [{med, qtd, pos}]. Nada disso vai para o banco ao imprimir
   rec:{sel:null,itens:[{med:"",qtd:"",pos:""}],confirmDel:false},
-  doc:{sel:null,confirmDel:false,aberto:false},
+  doc:{sel:null,modelo:"ps",confirmDel:false,aberto:false},
   // ficha do paciente aberta na tela (f), lista das salvas, e se há mudança ainda não salva (sujo)
   fi:{aba:"folhas",f:null,lista:[],sujo:false,base:null,confirmDel:null,seguir:null,salvando:false},
   te:{t:null}, // termo de extração aberto na tela (não é salvo)
@@ -2783,19 +2797,24 @@ function folhaDocumento(texto){
     <div class="dx-rod">${esc(S.cfg.docDados?.rodape||"")}</div>
   </div>`;
 }
-const docAtual=()=>S.cfg.documentos.find(d=>d.id===S.doc.sel);
-function renderDocPrevia(){$("#docPrevia").innerHTML=folhaDocumento($("#docTexto").value)}
+const docAtual=()=>listaDocs().find(d=>d.id===S.doc.sel);
+function renderDocPrevia(){
+  const logo=S.doc.modelo==="logo";
+  $$("#docModelo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dm===S.doc.modelo));
+  $("#docRodapePs").hidden=logo;$("#docDicaLogo").hidden=!logo;
+  $("#docPrevia").innerHTML=folhaDoc();
+}
 function renderDocLista(){
   const D=S.doc;
-  $("#docLista").innerHTML=S.cfg.documentos.map(d=>`<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id===D.sel}">${esc(d.nome)}</button>`).join("")
+  $("#docLista").innerHTML=listaDocs().map(d=>`<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id===D.sel}">${esc(d.nome)}</button>`).join("")
     +`<button type="button" data-d="" aria-pressed="${!D.sel}">+ Novo documento</button>`;
   $("#docExcluir").hidden=!D.sel;
   $("#docConfirma").innerHTML=D.sel&&D.confirmDel?`<div class="confirm"><span>Excluir este documento?</span><button class="btn small danger" type="button" data-dc="sim">Sim, excluir</button><button class="btn small ghost" type="button" data-dc="nao">Não</button></div>`:"";
 }
 // escolhe um documento: copia o texto salvo para a tela (mudar a tela não altera o salvo)
 function docEscolhe(id){
-  const d=S.cfg.documentos.find(x=>x.id===id);
-  S.doc.sel=d?d.id:null;S.doc.confirmDel=false;
+  const d=listaDocs().find(x=>x.id===id);
+  S.doc.modelo=d?.modelo||"ps";S.doc.sel=d?d.id:null;S.doc.confirmDel=false;
   $("#docNome").value=d?d.nome:"";$("#docTexto").value=d?d.texto:"# Título da orientação\n1 - ";
   renderDocLista();renderDocPrevia();
 }
@@ -2812,9 +2831,10 @@ $("#docSalvar").addEventListener("click",async()=>{
   const nome=$("#docNome").value.trim(),texto=$("#docTexto").value.replace(/\s+$/,"");
   if(!nome){toast("Dê um nome para o documento");$("#docNome").focus();return}
   if(!texto.trim()){toast("Escreva o texto da folha");$("#docTexto").focus();return}
-  const atual=docAtual();
-  if(atual){atual.nome=nome;atual.texto=texto}
-  else{const id="dc_"+Date.now().toString(36)+uid();S.cfg.documentos.push({id,nome,texto});S.doc.sel=id}
+  const atual=docAtual(),modelo=S.doc.modelo;
+  if(atual===GUIA)S.cfg.documentos.splice(S.cfg.documentos.findIndex(d=>d.id==="dc_poscirurgia")+1||S.cfg.documentos.length,0,{...GUIA,nome,texto,modelo}); // primeira mudança no guia de fábrica
+  else if(atual){atual.nome=nome;atual.texto=texto;atual.modelo=modelo}
+  else{const id="dc_"+Date.now().toString(36)+uid();S.cfg.documentos.push({id,nome,texto,modelo});S.doc.sel=id}
   try{await salvarConfig(S.cfg);toast(atual?"Documento atualizado":"Documento salvo");renderDocLista()}
   catch{toast("Não foi possível salvar o documento")}
 });
@@ -2822,6 +2842,7 @@ $("#docExcluir").addEventListener("click",()=>{S.doc.confirmDel=true;renderDocLi
 $("#docConfirma").addEventListener("click",async e=>{
   const b=e.target.closest("button[data-dc]");if(!b)return;
   if(b.dataset.dc==="nao"){S.doc.confirmDel=false;renderDocLista();return}
+  if(S.doc.sel===GUIA.id)S.cfg.docDados={...S.cfg.docDados,semGuia:true}; // não deixa o guia de fábrica voltar
   S.cfg.documentos=S.cfg.documentos.filter(d=>d.id!==S.doc.sel);
   try{await salvarConfig(S.cfg);toast("Documento excluído");docEscolhe(S.cfg.documentos[0]?.id||"")}
   catch{toast("Não foi possível excluir o documento")}
@@ -2832,7 +2853,7 @@ $("#docImprimir").addEventListener("click",()=>{
   if(!$("#docTexto").value.trim()){toast("Escreva o texto da folha");$("#docTexto").focus();return}
   // nome do arquivo PDF: o nome do documento sem acentos (ex.: Orientacoes_pos-cirurgicas)
   const arq=($("#docNome").value.trim()||"Documento").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w-]+/g,"_").replace(/^_+|_+$/g,"");
-  imprimir(folhaDocumento($("#docTexto").value),arq||"Documento");
+  imprimir(folhaDoc(),arq||"Documento");
 });
 
 /* ---------- FICHA DO PACIENTE (prontuário do consultório) ----------
@@ -3322,6 +3343,139 @@ $("#teImprimir").addEventListener("click",()=>{
   if(!t.paciente.trim()){toast("Escreva o nome do paciente");$("#tePaciente").focus();return}
   if(!t.dente.trim()){toast("Escreva qual dente vai ser extraído");$("#teDente").focus();return}
   imprimir(folhasTermo(t),"Termo_extracao_"+(t.data||isoDate(new Date()))); // sem o nome do paciente no arquivo
+});
+
+/* ---------- GUIA NUTRICIONAL e folhas com a logo ----------
+   Texto e receitas próprios (não é cópia do guia de outra clínica). Um documento com modelo "logo" sai no
+   azul-marinho e dourado; os outros saem no padrão do PS. O guia é um documento "de fábrica": só vai para a
+   configuração se ele salvar uma mudança, então abrir o app não grava nada. */
+const TEXTO_GUIA=`Depois da cirurgia, o seu corpo precisa de energia e de proteína para cicatrizar. Comer bem, na textura e na temperatura certas, protege o local, dá mais conforto e ajuda você a tomar os remédios sem mal-estar.
+
+# O que comer em cada fase
+## Primeiras 24 horas | Frio e líquido
+- Alimentos frios ou gelados, líquidos ou cremosos, que não precisam de mastigação.
+- Boas opções: iogurte natural, vitamina de frutas sem sementes, sorvete sem pedaços, gelatina e água de coco.
+- Use copo ou colher. Nada de canudo: a sucção pode soltar o coágulo que protege o local.
+## De 24 a 48 horas | Pastoso, sem calor
+- Comida cremosa, em temperatura ambiente. Nada quente.
+- Boas opções: purês, sopas batidas, caldo de feijão coado, creme de legumes e mingau liso.
+- Continue sem canudo e sem nada que precise ser mordido.
+## A partir do 3º dia | Macio, em pedaços pequenos
+- Se estiver confortável, comece a mastigar devagar, do lado contrário ao da cirurgia.
+- Boas opções: ovos mexidos, peixe sem espinhas, frango bem desfiado, macarrão bem cozido e legumes macios.
+## Volta ao normal | Aos poucos
+- Vá voltando à comida de sempre conforme se sentir bem. Costuma levar de 7 a 10 dias, mas varia de pessoa para pessoa.
+- Deixe por último o que é duro, crocante ou difícil de mastigar.
+
+# O que evitar nos primeiros dias
+- Grãos e sementes soltos: arroz, granola, chia, linhaça, gergelim, pipoca e castanhas podem entrar no local da cirurgia.
+- Duros e crocantes: torrada, salgadinho, pão com casca dura e carne em pedaços podem machucar.
+- Muito quentes, apimentados ou ácidos: podem irritar o local e favorecer o sangramento.
+- Bebida alcoólica e cigarro: atrapalham a cicatrização. O álcool também pode reagir com os remédios.
+
+# Para se recuperar melhor
+- Não pule refeições: alguns remédios incomodam o estômago vazio. Siga os horários da sua receita.
+- Tenha proteína em todas as refeições: ovo, peixe, frango, iogurte, queijo macio ou feijão batido e coado.
+- Beba água ao longo do dia, em goles e no copo.
+- Cuide da limpeza da boca depois de comer, do jeito que o dentista orientou.
+- Tem diabetes, alergia, doença nos rins ou faz dieta especial? Adapte as opções com o seu médico ou nutricionista.
+---
+# Receitas simples para a recuperação
+Escolha pela fase em que você está e deixe de fora qualquer ingrediente a que tenha alergia.
+## Vitamina gelada de mamão | Primeiras 24 horas
+Ingredientes: 1 fatia grande de mamão sem sementes, 1 pote de iogurte natural e meio copo de leite gelado.
+Preparo: bata tudo até ficar bem liso. Tome no copo, sem canudo.
+## Creme gelado de abacate e cacau | Primeiras 24 horas
+Ingredientes: meio abacate maduro, 1 colher (sopa) de cacau em pó, 4 colheres (sopa) de leite gelado e 1 colher (chá) de mel, se quiser.
+Preparo: bata até virar um creme e leve à geladeira por 30 minutos.
+## Caldo de feijão coado | De 24 a 48 horas
+Ingredientes: 1 concha de feijão cozido com caldo, meio copo de água, 1 fio de azeite e sal.
+Preparo: bata, passe na peneira e aqueça. Espere chegar à temperatura ambiente antes de tomar.
+## Creme de mandioquinha com frango | De 24 a 48 horas
+Ingredientes: 2 mandioquinhas, 1 pedaço pequeno de peito de frango, 1 fio de azeite e sal.
+Preparo: cozinhe tudo junto até desmanchar e bata com a água do cozimento até não sobrar nenhum pedaço. Sirva em temperatura ambiente.
+## Purê de batata com cenoura | De 24 a 48 horas
+Ingredientes: 2 batatas, 1 cenoura pequena, 2 colheres (sopa) de leite e 1 fio de azeite.
+Preparo: cozinhe até ficar bem macio, bata ou amasse até ficar liso e misture o leite e o azeite. Sirva em temperatura ambiente.
+## Ovos mexidos cremosos | A partir do 3º dia
+Ingredientes: 2 ovos, 2 colheres (sopa) de leite, 1 colher (sopa) de requeijão e 1 fio de azeite.
+Preparo: mexa em fogo baixo até os ovos cozinharem por completo, ainda úmidos. Misture o requeijão no fim.
+## Tilápia desfiada com purê | A partir do 3º dia
+Ingredientes: 1 filé de tilápia, 3 colheres (sopa) de purê, 1 fio de azeite e sal.
+Preparo: cozinhe o peixe no vapor ou na panela com tampa. Desfie, confira se não ficou nenhuma espinha e misture ao purê.
+## Macarrão macio com frango e abobrinha | A partir do 3º dia
+Ingredientes: 1 xícara de macarrão pequeno, 3 colheres (sopa) de frango desfiado e meia abobrinha sem casca e sem sementes.
+Preparo: cozinhe o macarrão além do ponto, até ficar bem mole. Junte o frango e a abobrinha cozida e amassada, com um pouco do caldo.
+
+# Quando falar com o dentista
+Se você não conseguir comer nem beber, se o sangramento não parar, se tiver febre ou se a dor ou o inchaço piorarem depois do 3º dia.
+Este guia traz orientações gerais e não substitui o que o dentista orientou para o seu caso nem a consulta com um nutricionista.`;
+const GUIA={id:"dc_guia",nome:"Guia nutricional pós-cirúrgico",texto:TEXTO_GUIA,modelo:"logo"};
+// os documentos dele mais o guia de fábrica, logo depois das orientações (some se ele excluir)
+function listaDocs(){
+  const l=[...S.cfg.documentos];
+  if(!l.some(d=>d.id===GUIA.id)&&!S.cfg.docDados?.semGuia)l.splice(l.findIndex(d=>d.id==="dc_poscirurgia")+1||l.length,0,GUIA);
+  return l;
+}
+/* texto -> blocos da folha com a logo: "#" título, "## Nome | etiqueta" quadro, "- " item, "1 - " número em negrito,
+   "---" folha nova. Os quadros saem de dois em dois */
+function blocosLogo(texto){
+  const out=[];let quadros=null;
+  const linha=t=>{
+    const item=/^[-•]\s/.test(t),s=t.replace(/^[-•]\s*/,""),m=s.match(/^(\d+\s*[-–.)]\s|[^:.;]{3,60}[:?])(.*)$/);
+    return `<p class="te-p${item?" te-i":""}" data-b>${m?`<b>${esc(m[1])}</b>${esc(m[2])}`:esc(s)}</p>`;
+  };
+  const fecha=()=>{
+    if(!quadros)return;
+    for(let i=0;i<quadros.length;i+=2)out.push(`<div class="gu-par" data-b>${quadros.slice(i,i+2).map(q=>`<div class="gu-q"><div class="gu-t"><b>${esc(q.nome)}</b>${q.tag?`<span>${esc(q.tag)}</span>`:""}</div>${q.l.join("").replaceAll(" data-b","")}</div>`).join("")}</div>`);
+    quadros=null;
+  };
+  for(const t of String(texto||"").split("\n").map(l=>l.trim())){
+    if(!t){fecha();continue}
+    if(/^-{3,}$/.test(t)){fecha();out.push("---")}
+    else if(t.startsWith("##")){const[nome,tag]=t.replace(/^#+\s*/,"").split("|").map(x=>x.trim());(quadros??=[]).push({nome,tag,l:[]})}
+    else if(t.startsWith("#")){fecha();out.push(`<div class="fx-h" data-b>${esc(t.replace(/^#+\s*/,""))}</div>`)}
+    else if(quadros)quadros.at(-1).l.push(linha(t));
+    else out.push(linha(t));
+  }
+  fecha();
+  return out;
+}
+// monta as folhas já medidas; tenta a letra maior que couber em 1 folha por parte (as partes são separadas por "---")
+function folhasLogo(nome,texto){
+  const D=S.cfg.orcDados||{},partes=[[]];
+  blocosLogo(texto).forEach(b=>b==="---"?partes.push([]):partes.at(-1).push(b));
+  const cheias=partes.filter(p=>p.length);if(!cheias.length)cheias.push([""]);
+  const pag=(bs,n,tot,fs)=>`<div class="fx fx-termo fx-guia" style="--fs:${fs}">${n===1?fiTopo(esc(nome||"").toUpperCase()):`<div class="te-ct"><b>${esc(nome)}</b></div>`}
+    ${bs.join("")}<div class="te-pe"><span>${esc(D.nome||"")} · CRO: ${MEU_CRO}</span>${tot>1?`<span>Página ${n} de ${tot}</span>`:""}</div></div>`;
+  return fxMedir(medir=>{
+    let ps,fs;
+    for(fs=11;;fs-=.25){
+      ps=[];
+      for(const parte of cheias){
+        let resto=parte;
+        while(resto.length&&ps.length<20){
+          const {el,mm}=medir(pag(resto,ps.length+1,9,fs),fs);let n=resto.length;
+          if(mm>FX_LIMITE){
+            const y=el.getBoundingClientRect().top,pe=el.querySelector(".te-pe").getBoundingClientRect().height/FX_MM+3;
+            n=[...el.querySelectorAll("[data-b]")].filter(b=>(b.getBoundingClientRect().bottom-y)/FX_MM+pe<=FX_LIMITE).length;
+            while(n>1&&resto[n-1].startsWith('<div class="fx-h"'))n--;
+            n=Math.max(1,n);
+          }
+          ps.push(resto.slice(0,n));resto=resto.slice(n);
+        }
+      }
+      if(ps.length<=cheias.length||fs<=8.5)break;
+    }
+    return ps.map((b,i)=>pag(b,i+1,ps.length,fs)).join("");
+  });
+}
+// o cabeçalho escolhido (PS ou logo) decide a folha
+const folhaDoc=()=>S.doc.modelo==="logo"?folhasLogo($("#docNome").value.trim(),$("#docTexto").value):folhaDocumento($("#docTexto").value);
+$("#docNome").addEventListener("input",()=>{if(S.doc.modelo==="logo")renderDocPrevia()});
+$("#docModelo").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-dm]");if(!b)return;
+  S.doc.modelo=b.dataset.dm;renderDocPrevia();
 });
 
 /* ---------- NUVEM (Supabase): celular e computador com os mesmos dados ----------
